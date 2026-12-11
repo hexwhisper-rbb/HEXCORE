@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>HEXCORE | Automation System</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#080d12;
+  --panel:#101820;
+  --panel2:#141f29;
+  --cyan:#00e5ff;
+  --green:#00ffa3;
+  --text:#e9faff;
+  --muted:#8296a3;
+  --border:rgba(0,229,255,.17);
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+header{
+  padding:19px 17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#0b1219;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--cyan);
+  text-shadow:0 0 12px rgba(0,229,255,.4);
+}
+
+.logo small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.status{
+  font-size:10px;
+  padding:8px 11px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  color:var(--green);
+  background:rgba(0,255,163,.06);
+}
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 15px 95px;
+}
+
+.welcome{
+  margin:12px 0 22px;
+}
+
+.welcome h1{
+  font-size:23px;
+  margin-bottom:8px;
+}
+
+.welcome p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.account{
+  background:linear-gradient(135deg,#10232c,#101820);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:15px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.account:after{
+  content:"HEXCORE";
+  position:absolute;
+  right:-10px;
+  bottom:-12px;
+  font-size:48px;
+  font-weight:900;
+  color:rgba(0,229,255,.035);
+}
+
+.account-label{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.account-name{
+  font-size:21px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.account-name span{
+  color:var(--cyan);
+}
+
+.account-info{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.section-title{
+  font-size:13px;
+  letter-spacing:1.5px;
+  margin:26px 0 13px;
+  color:var(--cyan);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.stat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+}
+
+.stat-icon{
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.stat strong{
+  font-size:20px;
+  display:block;
+}
+
+.stat p{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.modules{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.module{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:16px 13px;
+  border-radius:12px;
+  min-width:0;
+}
+
+.module-icon{
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.module h3{
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.module p{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.5;
+  min-height:30px;
+}
+
+.toggle-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  gap:5px;
+}
+
+.toggle-label{
+  font-size:10px;
+  color:var(--muted);
+}
+
+.switch{
+  width:39px;
+  height:21px;
+  background:#28333c;
+  border-radius:20px;
+  position:relative;
+  border:none;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.switch:after{
+  content:"";
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:#8296a3;
+  border-radius:50%;
+  left:3px;
+  top:3px;
+  transition:.2s;
+}
+
+.switch.active{
+  background:rgba(0,229,255,.3);
+}
+
+.switch.active:after{
+  left:21px;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+}
+
+.control-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:13px;
+}
+
+.control-panel p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:9px 0 15px;
+}
+
+.action-buttons{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  flex:1;
+  padding:13px 8px;
+  border-radius:8px;
+  border:1px solid var(--cyan);
+  background:rgba(0,229,255,.08);
+  color:var(--cyan);
+  font-weight:bold;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.btn.primary{
+  background:var(--cyan);
+  color:#001015;
+}
+
+.btn:active{
+  transform:scale(.97);
+}
+
+.logs{
+  background:#060b10;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  min-height:110px;
+  max-height:220px;
+  overflow-y:auto;
+}
+
+.log{
+  font-size:10px;
+  color:var(--green);
+  margin-bottom:10px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.log span{
+  color:var(--muted);
+}
+
+footer{
+  text-align:center;
+  padding:25px 10px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#0c141c;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:12px 5px;
+  z-index:20;
+}
+
+.nav-item{
+  text-align:center;
+  color:var(--muted);
+  font-size:9px;
+  cursor:pointer;
+  text-decoration:none;
+  min-width:55px;
+}
+
+.nav-item span{
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.nav-item.active{
+  color:var(--cyan);
+}
+
+.notice{
+  border:1px solid rgba(255,190,60,.3);
+  background:rgba(255,190,60,.05);
+  color:#ffc66b;
+  padding:12px;
+  border-radius:9px;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:18px;
+}
+
+@media(min-width:700px){
+  .stats{
+    grid-template-columns:repeat(4,1fr);
+  }
+  .modules{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    HEXCORE
+    <small>AUTOMATION SYSTEM</small>
+  </div>
+  <div class="status" id="systemStatus">● DEMO MODE</div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h1>Control Center</h1>
+    <p>Welcome to HEXCORE. Your digital automation workspace.</p>
+  </section>
+
+  <section class="account">
+    <div class="account-label">CHATLANKA ACCOUNT</div>
+    <div class="account-name">
+      <span>@</span>CyberCodeClown
+    </div>
+    <div class="account-info">
+      Account connection: NOT CONNECTED
+    </div>
+  </section>
+
+  <div class="section-title">SYSTEM OVERVIEW</div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-icon">⚡</div>
+      <strong id="activeCount">0</strong>
+      <p>Enabled modules</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">💬</div>
+      <strong>0</strong>
+      <p>Messages processed</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🪙</div>
+      <strong>--</strong>
+      <p>Gold coins</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">◈</div>
+      <strong>--</strong>
+      <p>Available credits</p>
+    </div>
+  </section>
+
+  <div class="section-title">ACTIVITY MODULES</div>
+
+  <section class="modules">
+
+    <div class="module">
+      <div class="module-icon">💬</div>
+      <h3>Auto Reply</h3>
+      <p>Manage incoming messages and approved automatic replies.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Auto Reply"></button>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-icon">📖</div>
+      <h3>Guestbook</h3>
+      <p>Review guestbook entries and prepare responses.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Guestbook"></button>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-icon">📢</div>
+      <h3>Shout Manager</h3>
+      <p>Prepare and schedule permitted account shouts.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Shout Manager"></button>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-icon">🪙</div>
+      <h3>Gold Coins</h3>
+      <p>Monitor available rewards and claim eligibility.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Gold Coins"></button>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-icon">💳</div>
+      <h3>Credits</h3>
+      <p>Monitor account credits and reward history.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Credits"></button>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-icon">👤</div>
+      <h3>Profile Activity</h3>
+      <p>Manage permitted profile interactions.</p>
+      <div class="toggle-row">
+        <span class="toggle-label">Enable module</span>
+        <button class="switch" data-module="Profile Activity"></button>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-title">ENGINE CONTROL</div>
+
+  <section class="control-panel">
+    <h3>HEXCORE Engine</h3>
+    <p id="engineDescription">
+      The cloud engine has not been configured. Dashboard controls currently operate in local demo mode.
+    </p>
+
+    <div class="action-buttons">
+      <button class="btn primary" id="startButton">
+        START ENGINE
+      </button>
+
+      <button class="btn" id="stopButton">
+        STOP ENGINE
+      </button>
+    </div>
+  </section>
+
+  <div class="section-title">ACTIVITY LOGS</div>
+
+  <section class="logs" id="logs">
+    <div class="log">
+      [SYSTEM] <span>HEXCORE interface initialized.</span>
+    </div>
+    <div class="log">
+      [SYSTEM] <span>Waiting for backend configuration.</span>
+    </div>
+  </section>
+
+  <div class="notice">
+    ⚠ DEMO ENVIRONMENT: Module switches and engine controls only change this dashboard's local state. No ChatLanka messages, likes, rewards or account activities are being performed.
+  </div>
+
+  <footer>
+    HEXCORE © 2026<br><br>
+    POWERED BY HEXWHISPER<br>
+    CODE × CONNECT × AUTOMATE
+  </footer>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="nav-item active" href="#">
+    <span>⌂</span>Home
+  </a>
+  <a class="nav-item" href="#modules">
+    <span>⚙</span>Modules
+  </a>
+  <a class="nav-item" href="#engine">
+    <span>◉</span>Engine
+  </a>
+  <a class="nav-item" href="#logs">
+    <span>▤</span>Logs
+  </a>
+</nav>
+
+<script>
+const switches = document.querySelectorAll(".switch");
+const activeCount = document.getElementById("activeCount");
+const logs = document.getElementById("logs");
+const status = document.getElementById("systemStatus");
+const description = document.getElementById("engineDescription");
+
+let engineRunning = false;
+
+function addLog(message){
+  const entry = document.createElement("div");
+  entry.className = "log";
+
+  const time = new Date().toLocaleTimeString();
+
+  entry.textContent = "[" + time + "] " + message;
+
+  logs.prepend(entry);
+}
+
+function updateCount(){
+  const count = document.querySelectorAll(".switch.active").length;
+  activeCount.textContent = count;
+}
+
+switches.forEach(button=>{
+  button.addEventListener("click",()=>{
+    button.classList.toggle("active");
+
+    const enabled = button.classList.contains("active");
+    const module = button.dataset.module;
+
+    addLog(module + (enabled ? " enabled locally." : " disabled locally."));
+
+    updateCount();
+  });
+});
+
+document.getElementById("startButton").addEventListener("click",()=>{
+  if(engineRunning){
+    addLog("Engine is already running in demo mode.");
+    return;
+  }
+
+  engineRunning = true;
+
+  status.textContent = "● DEMO ACTIVE";
+  status.style.color = "#00ffa3";
+
+  description.textContent =
+    "Dashboard demo is active. Cloud operations are not connected.";
+
+  addLog("HEXCORE demo engine started.");
+});
+
+document.getElementById("stopButton").addEventListener("click",()=>{
+  engineRunning = false;
+
+  status.textContent = "● DEMO MODE";
+  status.style.color = "#00ffa3";
+
+  description.textContent =
+    "Demo engine stopped. No cloud operations are active.";
+
+  addLog("HEXCORE demo engine stopped.");
+});
+
+document.querySelectorAll(".nav-item").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(nav=>{
+      nav.classList.remove("active");
+    });
+
+    item.classList.add("active");
+  });
+});
+
+updateCount();
+</script>
+
+</body>
+      </html>
+      
