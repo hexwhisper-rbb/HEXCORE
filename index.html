@@ -4,26 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d12">
-<title>HEXCORE | Automation System</title>
+<title>HEXCORE | Control Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root {
+  --bg:#070a0d;
+  --panel:#10171c;
+  --panel2:#151f25;
+  --cyan:#00e5ff;
+  --green:#00ff9c;
+  --text:#e8f4f5;
+  --muted:#819399;
+  --border:#20343b;
+  --danger:#ff6262;
 }
 
-:root{
-  --bg:#080d12;
-  --panel:#101820;
-  --panel2:#141f29;
-  --cyan:#00e5ff;
-  --green:#00ffa3;
-  --text:#e9faff;
-  --muted:#8296a3;
-  --border:rgba(0,229,255,.17);
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
   background:var(--bg);
@@ -32,600 +30,1024 @@ body{
   min-height:100vh;
 }
 
-header{
-  padding:19px 17px;
+button,input{font:inherit}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+.hidden{display:none!important}
+
+#authScreen{
+  min-height:100vh;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid var(--border);
-  background:#0b1219;
-  position:sticky;
-  top:0;
-  z-index:10;
+  justify-content:center;
+  padding:22px;
+  background:
+    radial-gradient(circle at 50% 10%,#07323a 0,transparent 40%),
+    var(--bg);
+}
+
+.authBox{
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px 22px;
+  box-shadow:0 0 35px #00e5ff0c;
 }
 
 .logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:2px;
   color:var(--cyan);
-  text-shadow:0 0 12px rgba(0,229,255,.4);
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:4px;
+  text-align:center;
 }
 
-.logo small{
-  display:block;
-  font-size:9px;
-  letter-spacing:3px;
+.tagline{
+  text-align:center;
   color:var(--muted);
-  margin-top:4px;
+  font-size:11px;
+  letter-spacing:3px;
+  margin:9px 0 28px;
+}
+
+.authTitle{
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.authSub{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  background:#080e12;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:9px;
+  color:white;
+  outline:none;
+  margin:8px 0;
+}
+
+input:focus{
+  border-color:var(--cyan);
+}
+
+.primary{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:9px;
+  color:#001114;
+  font-weight:bold;
+  background:var(--cyan);
+}
+
+.secondary{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border-radius:9px;
+  background:var(--panel2);
+  color:var(--cyan);
+  border:1px solid var(--border);
+}
+
+#authMessage{
+  font-size:12px;
+  color:var(--green);
+  margin-top:14px;
+  line-height:1.5;
+}
+
+#app{
+  min-height:100vh;
+  padding-bottom:85px;
+}
+
+.topbar{
+  padding:18px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#0b1115;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.brand{
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--cyan);
 }
 
 .status{
-  font-size:10px;
-  padding:8px 11px;
-  border:1px solid var(--border);
-  border-radius:20px;
   color:var(--green);
-  background:rgba(0,255,163,.06);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-top:5px;
 }
 
-main{
-  max-width:1000px;
+.logout{
+  background:#241417;
+  color:#ff8585;
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.content{
+  padding:18px;
+  max-width:850px;
   margin:auto;
-  padding:20px 15px 95px;
 }
 
 .welcome{
-  margin:12px 0 22px;
+  margin:12px 0 20px;
 }
 
-.welcome h1{
-  font-size:23px;
-  margin-bottom:8px;
+.welcome h2{
+  font-size:22px;
 }
 
 .welcome p{
-  font-size:12px;
   color:var(--muted);
-  line-height:1.6;
+  font-size:13px;
+  margin-top:7px;
 }
 
-.account{
-  background:linear-gradient(135deg,#10232c,#101820);
-  border:1px solid var(--border);
+.hero{
+  background:linear-gradient(120deg,#102c32,#10171c);
+  border:1px solid #15505b;
   padding:19px;
-  border-radius:15px;
-  margin-bottom:20px;
-  position:relative;
-  overflow:hidden;
+  border-radius:14px;
+  margin-bottom:18px;
 }
 
-.account:after{
-  content:"HEXCORE";
-  position:absolute;
-  right:-10px;
-  bottom:-12px;
-  font-size:48px;
-  font-weight:900;
-  color:rgba(0,229,255,.035);
-}
-
-.account-label{
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-.account-name{
-  font-size:21px;
-  font-weight:bold;
-  margin:10px 0;
-}
-
-.account-name span{
+.hero h3{
   color:var(--cyan);
+  font-size:17px;
+  margin-bottom:8px;
 }
 
-.account-info{
-  font-size:11px;
-  color:var(--muted);
-}
-
-.section-title{
-  font-size:13px;
-  letter-spacing:1.5px;
-  margin:26px 0 13px;
-  color:var(--cyan);
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.stat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px;
-}
-
-.stat-icon{
-  font-size:20px;
-  margin-bottom:12px;
-}
-
-.stat strong{
-  font-size:20px;
-  display:block;
-}
-
-.stat p{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:6px;
-}
-
-.modules{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.module{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:16px 13px;
-  border-radius:12px;
-  min-width:0;
-}
-
-.module-icon{
-  font-size:23px;
-  margin-bottom:12px;
-}
-
-.module h3{
-  font-size:13px;
-  margin-bottom:6px;
-}
-
-.module p{
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.5;
-  min-height:30px;
-}
-
-.toggle-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:14px;
-  gap:5px;
-}
-
-.toggle-label{
-  font-size:10px;
-  color:var(--muted);
-}
-
-.switch{
-  width:39px;
-  height:21px;
-  background:#28333c;
-  border-radius:20px;
-  position:relative;
-  border:none;
-  cursor:pointer;
-  flex-shrink:0;
-}
-
-.switch:after{
-  content:"";
-  position:absolute;
-  width:15px;
-  height:15px;
-  background:#8296a3;
-  border-radius:50%;
-  left:3px;
-  top:3px;
-  transition:.2s;
-}
-
-.switch.active{
-  background:rgba(0,229,255,.3);
-}
-
-.switch.active:after{
-  left:21px;
-  background:var(--cyan);
-  box-shadow:0 0 8px var(--cyan);
-}
-
-.control-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:18px;
-  border-radius:13px;
-}
-
-.control-panel p{
-  color:var(--muted);
-  font-size:11px;
+.hero p{
+  color:#a8c1c5;
+  font-size:12px;
   line-height:1.6;
-  margin:9px 0 15px;
 }
 
-.action-buttons{
-  display:flex;
-  gap:10px;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
-.btn{
-  flex:1;
-  padding:13px 8px;
-  border-radius:8px;
-  border:1px solid var(--cyan);
-  background:rgba(0,229,255,.08);
-  color:var(--cyan);
-  font-weight:bold;
-  font-size:11px;
-  cursor:pointer;
-}
-
-.btn.primary{
-  background:var(--cyan);
-  color:#001015;
-}
-
-.btn:active{
-  transform:scale(.97);
-}
-
-.logs{
-  background:#060b10;
+.card{
+  background:var(--panel);
   border:1px solid var(--border);
+  padding:16px;
   border-radius:12px;
-  padding:15px;
-  min-height:110px;
-  max-height:220px;
-  overflow-y:auto;
+}
+
+.card h3{
+  font-size:13px;
+  margin-bottom:9px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.card button{
+  width:100%;
+  padding:10px;
+  margin-top:13px;
+  border-radius:7px;
+  background:#102a30;
+  color:var(--cyan);
+  font-size:11px;
+  border:1px solid #17515c;
+}
+
+.card button.active{
+  color:#00150d;
+  background:var(--green);
+  border-color:var(--green);
+}
+
+.section{
+  margin-top:24px;
+}
+
+.section h3{
+  font-size:15px;
+  margin-bottom:13px;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.panel p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
 }
 
 .log{
-  font-size:10px;
-  color:var(--green);
-  margin-bottom:10px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
 }
 
-.log span{
+.log:last-child{border:0}
+
+.log small{
+  display:block;
   color:var(--muted);
+  margin-top:5px;
 }
 
-footer{
-  text-align:center;
-  padding:25px 10px;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.5px;
-}
-
-.bottom-nav{
+.nav{
   position:fixed;
   bottom:0;
   left:0;
   right:0;
-  background:#0c141c;
-  border-top:1px solid var(--border);
   display:flex;
   justify-content:space-around;
-  padding:12px 5px;
-  z-index:20;
+  background:#0b1115;
+  border-top:1px solid var(--border);
+  padding:12px 4px;
+  z-index:10;
 }
 
-.nav-item{
-  text-align:center;
+.nav button{
+  background:none;
   color:var(--muted);
-  font-size:9px;
-  cursor:pointer;
-  text-decoration:none;
-  min-width:55px;
+  font-size:10px;
+  padding:5px;
 }
 
-.nav-item span{
-  display:block;
-  font-size:19px;
-  margin-bottom:5px;
-}
-
-.nav-item.active{
+.nav button.selected{
   color:var(--cyan);
 }
 
-.notice{
-  border:1px solid rgba(255,190,60,.3);
-  background:rgba(255,190,60,.05);
-  color:#ffc66b;
-  padding:12px;
-  border-radius:9px;
-  font-size:10px;
-  line-height:1.6;
-  margin-top:18px;
+.page{display:none}
+.page.active{display:block}
+
+.warning{
+  color:#ffca78!important;
 }
 
-@media(min-width:700px){
-  .stats{
-    grid-template-columns:repeat(4,1fr);
-  }
-  .modules{
-    grid-template-columns:repeat(3,1fr);
-  }
+.footer{
+  text-align:center;
+  color:#52666b;
+  font-size:10px;
+  margin-top:30px;
+  line-height:1.8;
+}
+
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+  .brand{font-size:18px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">
-    HEXCORE
-    <small>AUTOMATION SYSTEM</small>
-  </div>
-  <div class="status" id="systemStatus">● DEMO MODE</div>
-</header>
+<!-- AUTHENTICATION -->
 
-<main>
+<section id="authScreen">
+  <div class="authBox">
 
-  <section class="welcome">
-    <h1>Control Center</h1>
-    <p>Welcome to HEXCORE. Your digital automation workspace.</p>
-  </section>
+    <div class="logo">HEXCORE</div>
+    <div class="tagline">CODE × CONNECT × AUTOMATE</div>
 
-  <section class="account">
-    <div class="account-label">CHATLANKA ACCOUNT</div>
-    <div class="account-name">
-      <span>@</span>CyberCodeClown
-    </div>
-    <div class="account-info">
-      Account connection: NOT CONNECTED
-    </div>
-  </section>
-
-  <div class="section-title">SYSTEM OVERVIEW</div>
-
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-icon">⚡</div>
-      <strong id="activeCount">0</strong>
-      <p>Enabled modules</p>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">💬</div>
-      <strong>0</strong>
-      <p>Messages processed</p>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">🪙</div>
-      <strong>--</strong>
-      <p>Gold coins</p>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">◈</div>
-      <strong>--</strong>
-      <p>Available credits</p>
-    </div>
-  </section>
-
-  <div class="section-title">ACTIVITY MODULES</div>
-
-  <section class="modules">
-
-    <div class="module">
-      <div class="module-icon">💬</div>
-      <h3>Auto Reply</h3>
-      <p>Manage incoming messages and approved automatic replies.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Auto Reply"></button>
-      </div>
-    </div>
-
-    <div class="module">
-      <div class="module-icon">📖</div>
-      <h3>Guestbook</h3>
-      <p>Review guestbook entries and prepare responses.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Guestbook"></button>
-      </div>
-    </div>
-
-    <div class="module">
-      <div class="module-icon">📢</div>
-      <h3>Shout Manager</h3>
-      <p>Prepare and schedule permitted account shouts.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Shout Manager"></button>
-      </div>
-    </div>
-
-    <div class="module">
-      <div class="module-icon">🪙</div>
-      <h3>Gold Coins</h3>
-      <p>Monitor available rewards and claim eligibility.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Gold Coins"></button>
-      </div>
-    </div>
-
-    <div class="module">
-      <div class="module-icon">💳</div>
-      <h3>Credits</h3>
-      <p>Monitor account credits and reward history.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Credits"></button>
-      </div>
-    </div>
-
-    <div class="module">
-      <div class="module-icon">👤</div>
-      <h3>Profile Activity</h3>
-      <p>Manage permitted profile interactions.</p>
-      <div class="toggle-row">
-        <span class="toggle-label">Enable module</span>
-        <button class="switch" data-module="Profile Activity"></button>
-      </div>
-    </div>
-
-  </section>
-
-  <div class="section-title">ENGINE CONTROL</div>
-
-  <section class="control-panel">
-    <h3>HEXCORE Engine</h3>
-    <p id="engineDescription">
-      The cloud engine has not been configured. Dashboard controls currently operate in local demo mode.
+    <h2 class="authTitle" id="authTitle">ACCESS TERMINAL</h2>
+    <p class="authSub" id="authSub">
+      Sign in to your HEXCORE control center.
     </p>
 
-    <div class="action-buttons">
-      <button class="btn primary" id="startButton">
-        START ENGINE
+    <form id="authForm">
+      <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        minlength="6"
+        required
+      >
+
+      <button class="primary" id="authSubmit" type="submit">
+        SIGN IN
       </button>
+    </form>
 
-      <button class="btn" id="stopButton">
-        STOP ENGINE
-      </button>
+    <button class="secondary" id="switchAuth">
+      CREATE NEW ACCOUNT
+    </button>
+
+    <div id="authMessage"></div>
+
+    <div class="footer">
+      POWERED BY HEXWHISPER<br>
+      CYBERCODECLOWN SYSTEMS
     </div>
-  </section>
 
-  <div class="section-title">ACTIVITY LOGS</div>
-
-  <section class="logs" id="logs">
-    <div class="log">
-      [SYSTEM] <span>HEXCORE interface initialized.</span>
-    </div>
-    <div class="log">
-      [SYSTEM] <span>Waiting for backend configuration.</span>
-    </div>
-  </section>
-
-  <div class="notice">
-    ⚠ DEMO ENVIRONMENT: Module switches and engine controls only change this dashboard's local state. No ChatLanka messages, likes, rewards or account activities are being performed.
   </div>
+</section>
 
-  <footer>
-    HEXCORE © 2026<br><br>
-    POWERED BY HEXWHISPER<br>
-    CODE × CONNECT × AUTOMATE
-  </footer>
+<!-- MAIN APPLICATION -->
 
-</main>
+<section id="app" class="hidden">
 
-<nav class="bottom-nav">
-  <a class="nav-item active" href="#">
-    <span>⌂</span>Home
-  </a>
-  <a class="nav-item" href="#modules">
-    <span>⚙</span>Modules
-  </a>
-  <a class="nav-item" href="#engine">
-    <span>◉</span>Engine
-  </a>
-  <a class="nav-item" href="#logs">
-    <span>▤</span>Logs
-  </a>
-</nav>
+  <header class="topbar">
+    <div>
+      <div class="brand">HEXCORE</div>
+      <div class="status">● SYSTEM CONNECTED</div>
+    </div>
+
+    <button class="logout" id="logoutBtn">LOGOUT</button>
+  </header>
+
+  <main class="content">
+
+    <!-- HOME -->
+
+    <section id="homePage" class="page active">
+
+      <div class="welcome">
+        <h2>Control Center</h2>
+        <p>Welcome back, <span id="userEmail">Operator</span>.</p>
+      </div>
+
+      <div class="hero">
+        <h3>HEXCORE CONTROL ENGINE</h3>
+        <p>
+          Your personal activity management dashboard.
+          Configure modules, review activity and manage
+          your settings from one place.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>ENGINE STATUS</h3>
+          <p id="engineStatus">DISABLED</p>
+          <button id="engineBtn">ENABLE ENGINE</button>
+        </div>
+
+        <div class="card">
+          <h3>ACTIVITY LOGS</h3>
+          <p id="logCount">0 recorded events</p>
+          <button onclick="showPage('logs')">VIEW LOGS</button>
+        </div>
+
+      </div>
+
+      <div class="section">
+        <h3>ACTIVITY MODULES</h3>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Auto Reply</h3>
+            <p>Manage proposed automatic message replies.</p>
+            <button data-module="auto_reply">ENABLE</button>
+          </div>
+
+          <div class="card">
+            <h3>Guestbook Manager</h3>
+            <p>Prepare and review guestbook responses.</p>
+            <button data-module="guestbook">ENABLE</button>
+          </div>
+
+          <div class="card">
+            <h3>Shout Manager</h3>
+            <p>Manage draft shout messages.</p>
+            <button data-module="shout">ENABLE</button>
+          </div>
+
+          <div class="card">
+            <h3>Gold Coins</h3>
+            <p>Track reward information manually.</p>
+            <button data-module="gold_coins">ENABLE</button>
+          </div>
+
+          <div class="card">
+            <h3>Credits</h3>
+            <p>Track your account credit information.</p>
+            <button data-module="credits">ENABLE</button>
+          </div>
+
+          <div class="card">
+            <h3>Profile Activity</h3>
+            <p>Manage profile activity reminders.</p>
+            <button data-module="profile_activity">ENABLE</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <h3>INTEGRATION STATUS</h3>
+          <p class="warning">
+            ChatLanka connection: NOT CONFIGURED.
+          </p>
+          <p>
+            No ChatLanka actions will run until an approved
+            integration is established.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MODULES -->
+
+    <section id="modulesPage" class="page">
+      <div class="welcome">
+        <h2>Modules</h2>
+        <p>Manage your HEXCORE modules.</p>
+      </div>
+
+      <div class="panel">
+        <h3>MODULE CONFIGURATION</h3>
+        <p>
+          Module switches save your preferences.
+          They do not perform actions on ChatLanka.
+        </p>
+      </div>
+
+      <div id="moduleList"></div>
+    </section>
+
+    <!-- LOGS -->
+
+    <section id="logsPage" class="page">
+      <div class="welcome">
+        <h2>Activity Logs</h2>
+        <p>Recent HEXCORE system events.</p>
+      </div>
+
+      <div class="panel">
+        <div id="logsList">Loading logs...</div>
+      </div>
+
+      <button class="secondary" id="refreshLogs">
+        REFRESH LOGS
+      </button>
+    </section>
+
+    <!-- SETTINGS -->
+
+    <section id="settingsPage" class="page">
+      <div class="welcome">
+        <h2>Settings</h2>
+        <p>Manage your operator profile.</p>
+      </div>
+
+      <div class="panel">
+        <h3>ACCOUNT</h3>
+        <p id="settingsEmail"></p>
+      </div>
+
+      <div class="panel">
+        <h3>BOT IDENTITY</h3>
+        <input id="botName" placeholder="HEXCORE">
+        <input id="chatUsername" placeholder="ChatLanka username">
+        <button class="primary" id="saveSettings">
+          SAVE SETTINGS
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>SECURITY</h3>
+        <p>
+          Your data is protected by Supabase authentication
+          and database Row Level Security.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      HEXCORE<br>
+      CODE × CONNECT × AUTOMATE<br>
+      POWERED BY HEXWHISPER
+    </div>
+
+  </main>
+
+  <nav class="nav">
+    <button class="selected" data-page="home">⌂<br>HOME</button>
+    <button data-page="modules">▦<br>MODULES</button>
+    <button data-page="logs">≡<br>LOGS</button>
+    <button data-page="settings">⚙<br>SETTINGS</button>
+  </nav>
+
+</section>
 
 <script>
-const switches = document.querySelectorAll(".switch");
-const activeCount = document.getElementById("activeCount");
-const logs = document.getElementById("logs");
-const status = document.getElementById("systemStatus");
-const description = document.getElementById("engineDescription");
+/* SUPABASE CONFIGURATION */
 
-let engineRunning = false;
+const SUPABASE_URL =
+  "https://sxgxlxbrphhvpsssgglq.supabase.co";
 
-function addLog(message){
-  const entry = document.createElement("div");
-  entry.className = "log";
+const SUPABASE_KEY =
+  "sb_publishable_LNpLynDxLEXzW9NQD7-RUw_QVFxASwT";
 
-  const time = new Date().toLocaleTimeString();
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  entry.textContent = "[" + time + "] " + message;
+/* APPLICATION STATE */
 
-  logs.prepend(entry);
-}
+let currentUser = null;
+let isRegister = false;
+let settings = null;
 
-function updateCount(){
-  const count = document.querySelectorAll(".switch.active").length;
-  activeCount.textContent = count;
-}
+const moduleNames = {
+  auto_reply: "Auto Reply",
+  guestbook: "Guestbook Manager",
+  shout: "Shout Manager",
+  gold_coins: "Gold Coins",
+  credits: "Credits",
+  profile_activity: "Profile Activity"
+};
 
-switches.forEach(button=>{
-  button.addEventListener("click",()=>{
-    button.classList.toggle("active");
+let modules = {
+  auto_reply:false,
+  guestbook:false,
+  shout:false,
+  gold_coins:false,
+  credits:false,
+  profile_activity:false
+};
 
-    const enabled = button.classList.contains("active");
-    const module = button.dataset.module;
+const $ = id => document.getElementById(id);
 
-    addLog(module + (enabled ? " enabled locally." : " disabled locally."));
+/* AUTHENTICATION */
 
-    updateCount();
-  });
+$("switchAuth").addEventListener("click",()=>{
+  isRegister = !isRegister;
+
+  $("authTitle").textContent =
+    isRegister ? "CREATE ACCOUNT" : "ACCESS TERMINAL";
+
+  $("authSub").textContent =
+    isRegister
+      ? "Register your HEXCORE operator account."
+      : "Sign in to your HEXCORE control center.";
+
+  $("authSubmit").textContent =
+    isRegister ? "CREATE ACCOUNT" : "SIGN IN";
+
+  $("switchAuth").textContent =
+    isRegister ? "BACK TO LOGIN" : "CREATE NEW ACCOUNT";
+
+  $("password").value = "";
+  $("authMessage").textContent = "";
 });
 
-document.getElementById("startButton").addEventListener("click",()=>{
-  if(engineRunning){
-    addLog("Engine is already running in demo mode.");
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  $("authSubmit").disabled = true;
+  $("authSubmit").textContent = "PLEASE WAIT...";
+
+  try {
+    let result;
+
+    if(isRegister){
+      result = await client.auth.signUp({
+        email,
+        password
+      });
+    }else{
+      result = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if(result.error) throw result.error;
+
+    if(isRegister && !result.data.session){
+      $("authMessage").textContent =
+        "Account created. Check your email to confirm registration, then sign in.";
+    }else{
+      $("authMessage").textContent = "Authentication successful.";
+      await loadApplication();
+    }
+
+  }catch(error){
+    $("authMessage").textContent = error.message;
+  }
+
+  $("authSubmit").disabled = false;
+  $("authSubmit").textContent =
+    isRegister ? "CREATE ACCOUNT" : "SIGN IN";
+});
+
+/* SESSION RESTORE */
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(session && !currentUser){
+    currentUser = session.user;
+    setTimeout(loadApplication,0);
+  }
+
+  if(!session){
+    currentUser = null;
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+  }
+});
+
+/* LOAD APPLICATION */
+
+async function loadApplication(){
+  const {data,error} = await client.auth.getUser();
+
+  if(error || !data.user) return;
+
+  currentUser = data.user;
+
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+
+  $("userEmail").textContent = currentUser.email;
+  $("settingsEmail").textContent = currentUser.email;
+
+  await loadSettings();
+  await loadLogs();
+  renderModules();
+}
+
+/* SETTINGS */
+
+async function loadSettings(){
+  const {data,error} = await client
+    .from("hexcore_settings")
+    .select("*")
+    .eq("owner_id",currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
     return;
   }
 
-  engineRunning = true;
+  if(!data){
+    const {data:newData,error:createError} = await client
+      .from("hexcore_settings")
+      .insert({
+        owner_id:currentUser.id,
+        bot_name:"HEXCORE",
+        chatlanka_username:"CyberCodeClown",
+        engine_enabled:false,
+        modules
+      })
+      .select()
+      .single();
 
-  status.textContent = "● DEMO ACTIVE";
-  status.style.color = "#00ffa3";
+    if(createError){
+      alert("Settings setup failed: "+createError.message);
+      return;
+    }
 
-  description.textContent =
-    "Dashboard demo is active. Cloud operations are not connected.";
+    settings = newData;
+  }else{
+    settings = data;
+  }
 
-  addLog("HEXCORE demo engine started.");
+  modules = {
+    ...modules,
+    ...(settings.modules || {})
+  };
+
+  $("botName").value = settings.bot_name || "HEXCORE";
+  $("chatUsername").value =
+    settings.chatlanka_username || "CyberCodeClown";
+
+  updateEngine();
+  renderModules();
+}
+
+async function saveAllSettings(){
+  if(!currentUser) return;
+
+  const {error} = await client
+    .from("hexcore_settings")
+    .update({
+      bot_name:$("botName").value.trim() || "HEXCORE",
+      chatlanka_username:
+        $("chatUsername").value.trim() || "CyberCodeClown",
+      engine_enabled:settings?.engine_enabled || false,
+      modules:modules,
+      updated_at:new Date().toISOString()
+    })
+    .eq("owner_id",currentUser.id);
+
+  if(error){
+    alert("Save failed: "+error.message);
+    return false;
+  }
+
+  return true;
+}
+
+$("saveSettings").addEventListener("click",async()=>{
+  const success = await saveAllSettings();
+
+  if(success){
+    await logActivity(
+      "settings",
+      "Operator settings updated",
+      "completed"
+    );
+
+    alert("Settings saved successfully.");
+  }
 });
 
-document.getElementById("stopButton").addEventListener("click",()=>{
-  engineRunning = false;
+/* ENGINE */
 
-  status.textContent = "● DEMO MODE";
-  status.style.color = "#00ffa3";
+function updateEngine(){
+  const enabled = settings?.engine_enabled || false;
 
-  description.textContent =
-    "Demo engine stopped. No cloud operations are active.";
+  $("engineStatus").textContent =
+    enabled ? "CONFIGURED" : "DISABLED";
 
-  addLog("HEXCORE demo engine stopped.");
+  $("engineBtn").textContent =
+    enabled ? "DISABLE ENGINE" : "ENABLE ENGINE";
+
+  $("engineBtn").classList.toggle("active",enabled);
+}
+
+$("engineBtn").addEventListener("click",async()=>{
+  if(!settings) return;
+
+  settings.engine_enabled = !settings.engine_enabled;
+
+  const {error} = await client
+    .from("hexcore_settings")
+    .update({
+      engine_enabled:settings.engine_enabled,
+      updated_at:new Date().toISOString()
+    })
+    .eq("owner_id",currentUser.id);
+
+  if(error){
+    settings.engine_enabled = !settings.engine_enabled;
+    alert(error.message);
+    return;
+  }
+
+  updateEngine();
+
+  await logActivity(
+    "engine",
+    settings.engine_enabled
+      ? "Engine configuration enabled"
+      : "Engine configuration disabled",
+    "completed"
+  );
 });
 
-document.querySelectorAll(".nav-item").forEach(item=>{
-  item.addEventListener("click",()=>{
-    document.querySelectorAll(".nav-item").forEach(nav=>{
-      nav.classList.remove("active");
-    });
+/* MODULES */
 
-    item.classList.add("active");
+function renderModules(){
+  const list = $("moduleList");
+  list.innerHTML = "";
+
+  Object.keys(moduleNames).forEach(key=>{
+    const active = !!modules[key];
+
+    const card = document.createElement("div");
+    card.className = "panel";
+
+    const heading = document.createElement("h3");
+    heading.textContent = moduleNames[key];
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Configuration: "+(active ? "ENABLED" : "DISABLED");
+
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = active ? "DISABLE MODULE" : "ENABLE MODULE";
+
+    button.addEventListener("click",()=>toggleModule(key));
+
+    card.append(heading,description,button);
+    list.appendChild(card);
+  });
+
+  document.querySelectorAll("[data-module]").forEach(button=>{
+    const key = button.dataset.module;
+    const active = !!modules[key];
+
+    button.textContent = active ? "DISABLE" : "ENABLE";
+    button.classList.toggle("active",active);
+  });
+}
+
+async function toggleModule(key){
+  modules[key] = !modules[key];
+
+  const {error} = await client
+    .from("hexcore_settings")
+    .update({
+      modules:modules,
+      updated_at:new Date().toISOString()
+    })
+    .eq("owner_id",currentUser.id);
+
+  if(error){
+    modules[key] = !modules[key];
+    alert(error.message);
+    renderModules();
+    return;
+  }
+
+  renderModules();
+
+  await logActivity(
+    "module",
+    moduleNames[key]+" "+(modules[key] ? "enabled" : "disabled"),
+    "completed"
+  );
+}
+
+document.querySelectorAll("[data-module]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    toggleModule(button.dataset.module);
   });
 });
 
-updateCount();
+/* ACTIVITY LOGS */
+
+async function logActivity(type,description,status){
+  const {error} = await client
+    .from("hexcore_activity_logs")
+    .insert({
+      owner_id:currentUser.id,
+      activity_type:type,
+      description:description,
+      status:status
+    });
+
+  if(error){
+    console.error("Activity log error:",error);
+    return;
+  }
+
+  await loadLogs();
+}
+
+async function loadLogs(){
+  if(!currentUser) return;
+
+  const {data,error} = await client
+    .from("hexcore_activity_logs")
+    .select("*")
+    .eq("owner_id",currentUser.id)
+    .order("created_at",{ascending:false})
+    .limit(30);
+
+  if(error){
+    $("logsList").textContent = error.message;
+    return;
+  }
+
+  $("logCount").textContent =
+    data.length+" recorded events";
+
+  const list = $("logsList");
+  list.innerHTML = "";
+
+  if(!data.length){
+    list.textContent = "No activity recorded yet.";
+    return;
+  }
+
+  data.forEach(item=>{
+    const entry = document.createElement("div");
+    entry.className = "log";
+
+    const title = document.createElement("strong");
+    title.textContent = item.description;
+
+    const details = document.createElement("small");
+    details.textContent =
+      item.activity_type+" • "+
+      new Date(item.created_at).toLocaleString()+
+      " • "+item.status;
+
+    entry.append(title,details);
+    list.appendChild(entry);
+  });
+}
+
+$("refreshLogs").addEventListener("click",loadLogs);
+
+/* NAVIGATION */
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const page = $(name+"Page");
+  if(page) page.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(button=>{
+    button.classList.toggle(
+      "selected",
+      button.dataset.page === name
+    );
+  });
+
+  if(name==="logs") loadLogs();
+  if(name==="modules") renderModules();
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
+});
+
+/* LOGOUT */
+
+$("logoutBtn").addEventListener("click",async()=>{
+  if(!confirm("Log out of HEXCORE?")) return;
+
+  const {error} = await client.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentUser = null;
+  settings = null;
+
+  $("app").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+});
+
+/* INITIAL SESSION CHECK */
+
+(async()=>{
+  const {data,error} = await client.auth.getSession();
+
+  if(error){
+    console.error("Session error:",error.message);
+    return;
+  }
+
+  if(data.session){
+    await loadApplication();
+  }
+})();
+
 </script>
 
 </body>
-      </html>
-      
+</html>
