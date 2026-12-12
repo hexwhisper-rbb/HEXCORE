@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEXCORE | Control Center</title>
+<title>HEXCORE | Founder Access</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --bg:#070a0d;
   --panel:#10171c;
   --panel2:#151f25;
@@ -31,12 +31,7 @@ body{
 }
 
 button,input{font:inherit}
-
-button{
-  cursor:pointer;
-  border:0;
-}
-
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
 #authScreen{
@@ -98,9 +93,7 @@ input{
   margin:8px 0;
 }
 
-input:focus{
-  border-color:var(--cyan);
-}
+input:focus{border-color:var(--cyan)}
 
 .primary{
   width:100%;
@@ -129,10 +122,7 @@ input:focus{
   line-height:1.5;
 }
 
-#app{
-  min-height:100vh;
-  padding-bottom:85px;
-}
+#app{min-height:100vh;padding-bottom:85px}
 
 .topbar{
   padding:18px;
@@ -175,13 +165,8 @@ input:focus{
   margin:auto;
 }
 
-.welcome{
-  margin:12px 0 20px;
-}
-
-.welcome h2{
-  font-size:22px;
-}
+.welcome{margin:12px 0 20px}
+.welcome h2{font-size:22px}
 
 .welcome p{
   color:var(--muted);
@@ -222,10 +207,7 @@ input:focus{
   border-radius:12px;
 }
 
-.card h3{
-  font-size:13px;
-  margin-bottom:9px;
-}
+.card h3{font-size:13px;margin-bottom:9px}
 
 .card p{
   color:var(--muted);
@@ -250,14 +232,8 @@ input:focus{
   border-color:var(--green);
 }
 
-.section{
-  margin-top:24px;
-}
-
-.section h3{
-  font-size:15px;
-  margin-bottom:13px;
-}
+.section{margin-top:24px}
+.section h3{font-size:15px;margin-bottom:13px}
 
 .panel{
   background:var(--panel);
@@ -307,16 +283,12 @@ input:focus{
   padding:5px;
 }
 
-.nav button.selected{
-  color:var(--cyan);
-}
+.nav button.selected{color:var(--cyan)}
 
 .page{display:none}
 .page.active{display:block}
 
-.warning{
-  color:#ffca78!important;
-}
+.warning{color:#ffca78!important}
 
 .footer{
   text-align:center;
@@ -335,7 +307,7 @@ input:focus{
 
 <body>
 
-<!-- AUTHENTICATION -->
+<!-- FOUNDER LOGIN -->
 
 <section id="authScreen">
   <div class="authBox">
@@ -343,76 +315,69 @@ input:focus{
     <div class="logo">HEXCORE</div>
     <div class="tagline">CODE × CONNECT × AUTOMATE</div>
 
-    <h2 class="authTitle" id="authTitle">ACCESS TERMINAL</h2>
-    <p class="authSub" id="authSub">
-      Sign in to your HEXCORE control center.
+    <h2 class="authTitle">FOUNDER ACCESS</h2>
+    <p class="authSub">
+      Private control center. Authorized founder only.
     </p>
 
     <form id="authForm">
       <input
         id="email"
         type="email"
-        placeholder="Email address"
-        autocomplete="email"
+        placeholder="Founder email"
+        autocomplete="username"
         required
       >
 
       <input
         id="password"
         type="password"
-        placeholder="Password"
+        placeholder="Founder password"
         autocomplete="current-password"
-        minlength="6"
         required
       >
 
       <button class="primary" id="authSubmit" type="submit">
-        SIGN IN
+        ACCESS HEXCORE
       </button>
     </form>
-
-    <button class="secondary" id="switchAuth">
-      CREATE NEW ACCOUNT
-    </button>
 
     <div id="authMessage"></div>
 
     <div class="footer">
-      POWERED BY HEXWHISPER<br>
-      CYBERCODECLOWN SYSTEMS
+      FOUNDER: HEXWHISPER<br>
+      IDENTITY: CYBERCODECLOWN<br>
+      PRIVATE SYSTEM
     </div>
 
   </div>
 </section>
 
-<!-- MAIN APPLICATION -->
+<!-- APPLICATION -->
 
 <section id="app" class="hidden">
 
   <header class="topbar">
     <div>
       <div class="brand">HEXCORE</div>
-      <div class="status">● SYSTEM CONNECTED</div>
+      <div class="status">● PRIVATE SYSTEM</div>
     </div>
-
     <button class="logout" id="logoutBtn">LOGOUT</button>
   </header>
 
   <main class="content">
 
-    <!-- HOME -->
-
     <section id="homePage" class="page active">
 
       <div class="welcome">
-        <h2>Control Center</h2>
-        <p>Welcome back, <span id="userEmail">Operator</span>.</p>
+        <h2>Founder Control Center</h2>
+        <p>Welcome back, <span id="userEmail">Founder</span>.</p>
       </div>
 
       <div class="hero">
         <h3>HEXCORE CONTROL ENGINE</h3>
         <p>
-          Your personal activity management dashboard.
+          Your private activity management dashboard.
           Configure modules, review activity and manage
           your settings from one place.
         </p>
@@ -441,13 +406,13 @@ input:focus{
 
           <div class="card">
             <h3>Auto Reply</h3>
-            <p>Manage proposed automatic message replies.</p>
+            <p>Manage proposed message replies.</p>
             <button data-module="auto_reply">ENABLE</button>
           </div>
 
           <div class="card">
             <h3>Guestbook Manager</h3>
-            <p>Prepare and review guestbook responses.</p>
+            <p>Prepare guestbook responses.</p>
             <button data-module="guestbook">ENABLE</button>
           </div>
 
@@ -465,7 +430,7 @@ input:focus{
 
           <div class="card">
             <h3>Credits</h3>
-            <p>Track your account credit information.</p>
+            <p>Track account credit information.</p>
             <button data-module="credits">ENABLE</button>
           </div>
 
@@ -480,20 +445,16 @@ input:focus{
 
       <div class="section">
         <div class="panel">
-          <h3>INTEGRATION STATUS</h3>
-          <p class="warning">
-            ChatLanka connection: NOT CONFIGURED.
-          </p>
+          <h3>CHATLANKA INTEGRATION</h3>
+          <p class="warning">NOT CONFIGURED</p>
           <p>
-            No ChatLanka actions will run until an approved
-            integration is established.
+            No external account actions will run until an
+            approved integration is established.
           </p>
         </div>
       </div>
 
     </section>
-
-    <!-- MODULES -->
 
     <section id="modulesPage" class="page">
       <div class="welcome">
@@ -504,15 +465,13 @@ input:focus{
       <div class="panel">
         <h3>MODULE CONFIGURATION</h3>
         <p>
-          Module switches save your preferences.
-          They do not perform actions on ChatLanka.
+          These switches save preferences only.
+          They do not execute ChatLanka actions.
         </p>
       </div>
 
       <div id="moduleList"></div>
     </section>
-
-    <!-- LOGS -->
 
     <section id="logsPage" class="page">
       <div class="welcome">
@@ -529,16 +488,14 @@ input:focus{
       </button>
     </section>
 
-    <!-- SETTINGS -->
-
     <section id="settingsPage" class="page">
       <div class="welcome">
         <h2>Settings</h2>
-        <p>Manage your operator profile.</p>
+        <p>Manage your founder profile.</p>
       </div>
 
       <div class="panel">
-        <h3>ACCOUNT</h3>
+        <h3>FOUNDER ACCOUNT</h3>
         <p id="settingsEmail"></p>
       </div>
 
@@ -554,8 +511,8 @@ input:focus{
       <div class="panel">
         <h3>SECURITY</h3>
         <p>
-          Your data is protected by Supabase authentication
-          and database Row Level Security.
+          Founder-only login. Database access is protected
+          by Supabase authentication and Row Level Security.
         </p>
       </div>
     </section>
@@ -578,32 +535,39 @@ input:focus{
 </section>
 
 <script>
+
 /* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
-  "https://sxgxlxbrphhvpsssgglq.supabase.co";
+"https://sxgxlxbrphhvpsssgglq.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_LNpLynDxLEXzW9NQD7-RUw_QVFxASwT";
+"PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-/* APPLICATION STATE */
+/*
+  FOUNDER ACCOUNT RESTRICTION
+
+  Replace this with the exact email address
+  of your founder account.
+*/
+
+const FOUNDER_EMAIL = "YOUR_FOUNDER_EMAIL_HERE";
 
 let currentUser = null;
-let isRegister = false;
 let settings = null;
 
 const moduleNames = {
-  auto_reply: "Auto Reply",
-  guestbook: "Guestbook Manager",
-  shout: "Shout Manager",
-  gold_coins: "Gold Coins",
-  credits: "Credits",
-  profile_activity: "Profile Activity"
+  auto_reply:"Auto Reply",
+  guestbook:"Guestbook Manager",
+  shout:"Shout Manager",
+  gold_coins:"Gold Coins",
+  credits:"Credits",
+  profile_activity:"Profile Activity"
 };
 
 let modules = {
@@ -617,93 +581,60 @@ let modules = {
 
 const $ = id => document.getElementById(id);
 
-/* AUTHENTICATION */
-
-$("switchAuth").addEventListener("click",()=>{
-  isRegister = !isRegister;
-
-  $("authTitle").textContent =
-    isRegister ? "CREATE ACCOUNT" : "ACCESS TERMINAL";
-
-  $("authSub").textContent =
-    isRegister
-      ? "Register your HEXCORE operator account."
-      : "Sign in to your HEXCORE control center.";
-
-  $("authSubmit").textContent =
-    isRegister ? "CREATE ACCOUNT" : "SIGN IN";
-
-  $("switchAuth").textContent =
-    isRegister ? "BACK TO LOGIN" : "CREATE NEW ACCOUNT";
-
-  $("password").value = "";
-  $("authMessage").textContent = "";
-});
+/* FOUNDER LOGIN */
 
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  const email = $("email").value.trim();
+  const email = $("email").value.trim().toLowerCase();
   const password = $("password").value;
 
   $("authSubmit").disabled = true;
-  $("authSubmit").textContent = "PLEASE WAIT...";
+  $("authSubmit").textContent = "VERIFYING...";
 
-  try {
-    let result;
+  try{
 
-    if(isRegister){
-      result = await client.auth.signUp({
-        email,
-        password
-      });
-    }else{
-      result = await client.auth.signInWithPassword({
-        email,
-        password
-      });
+    if(email !== FOUNDER_EMAIL.toLowerCase()){
+      throw new Error("ACCESS DENIED: FOUNDER ACCOUNT ONLY.");
     }
 
-    if(result.error) throw result.error;
+    const {data,error} = await client.auth.signInWithPassword({
+      email,
+      password
+    });
 
-    if(isRegister && !result.data.session){
-      $("authMessage").textContent =
-        "Account created. Check your email to confirm registration, then sign in.";
-    }else{
-      $("authMessage").textContent = "Authentication successful.";
-      await loadApplication();
+    if(error) throw error;
+
+    if(data.user.email.toLowerCase() !== FOUNDER_EMAIL.toLowerCase()){
+      await client.auth.signOut();
+      throw new Error("UNAUTHORIZED ACCOUNT.");
     }
+
+    $("authMessage").textContent = "FOUNDER VERIFIED.";
+
+    await loadApplication();
 
   }catch(error){
     $("authMessage").textContent = error.message;
   }
 
   $("authSubmit").disabled = false;
-  $("authSubmit").textContent =
-    isRegister ? "CREATE ACCOUNT" : "SIGN IN";
+  $("authSubmit").textContent = "ACCESS HEXCORE";
 });
 
-/* SESSION RESTORE */
-
-client.auth.onAuthStateChange((event,session)=>{
-  if(session && !currentUser){
-    currentUser = session.user;
-    setTimeout(loadApplication,0);
-  }
-
-  if(!session){
-    currentUser = null;
-    $("app").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-  }
-});
-
-/* LOAD APPLICATION */
+/* APPLICATION LOADER */
 
 async function loadApplication(){
+
   const {data,error} = await client.auth.getUser();
 
   if(error || !data.user) return;
+
+  if(data.user.email.toLowerCase() !== FOUNDER_EMAIL.toLowerCase()){
+    await client.auth.signOut();
+    $("authMessage").textContent = "ACCESS DENIED.";
+    return;
+  }
 
   currentUser = data.user;
 
@@ -718,9 +649,30 @@ async function loadApplication(){
   renderModules();
 }
 
-/* SETTINGS */
+/* RESTORE SESSION */
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(session && !currentUser){
+    if(session.user.email.toLowerCase() !== FOUNDER_EMAIL.toLowerCase()){
+      setTimeout(()=>client.auth.signOut(),0);
+      return;
+    }
+
+    setTimeout(loadApplication,0);
+  }
+
+  if(!session){
+    currentUser = null;
+    settings = null;
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+  }
+});
+
+/* LOAD SETTINGS */
 
 async function loadSettings(){
+
   const {data,error} = await client
     .from("hexcore_settings")
     .select("*")
@@ -729,10 +681,12 @@ async function loadSettings(){
 
   if(error){
     console.error(error);
+    alert("Settings error: "+error.message);
     return;
   }
 
   if(!data){
+
     const {data:newData,error:createError} = await client
       .from("hexcore_settings")
       .insert({
@@ -740,7 +694,7 @@ async function loadSettings(){
         bot_name:"HEXCORE",
         chatlanka_username:"CyberCodeClown",
         engine_enabled:false,
-        modules
+        modules:modules
       })
       .select()
       .single();
@@ -751,6 +705,7 @@ async function loadSettings(){
     }
 
     settings = newData;
+
   }else{
     settings = data;
   }
@@ -768,8 +723,9 @@ async function loadSettings(){
   renderModules();
 }
 
+/* SAVE SETTINGS */
+
 async function saveAllSettings(){
-  if(!currentUser) return;
 
   const {error} = await client
     .from("hexcore_settings")
@@ -777,14 +733,13 @@ async function saveAllSettings(){
       bot_name:$("botName").value.trim() || "HEXCORE",
       chatlanka_username:
         $("chatUsername").value.trim() || "CyberCodeClown",
-      engine_enabled:settings?.engine_enabled || false,
       modules:modules,
       updated_at:new Date().toISOString()
     })
     .eq("owner_id",currentUser.id);
 
   if(error){
-    alert("Save failed: "+error.message);
+    alert(error.message);
     return false;
   }
 
@@ -792,22 +747,25 @@ async function saveAllSettings(){
 }
 
 $("saveSettings").addEventListener("click",async()=>{
+
   const success = await saveAllSettings();
 
   if(success){
     await logActivity(
       "settings",
-      "Operator settings updated",
+      "Founder settings updated",
       "completed"
     );
 
-    alert("Settings saved successfully.");
+    alert("SETTINGS SAVED.");
   }
+
 });
 
 /* ENGINE */
 
 function updateEngine(){
+
   const enabled = settings?.engine_enabled || false;
 
   $("engineStatus").textContent =
@@ -820,6 +778,7 @@ function updateEngine(){
 }
 
 $("engineBtn").addEventListener("click",async()=>{
+
   if(!settings) return;
 
   settings.engine_enabled = !settings.engine_enabled;
@@ -847,15 +806,18 @@ $("engineBtn").addEventListener("click",async()=>{
       : "Engine configuration disabled",
     "completed"
   );
+
 });
 
 /* MODULES */
 
 function renderModules(){
+
   const list = $("moduleList");
   list.innerHTML = "";
 
   Object.keys(moduleNames).forEach(key=>{
+
     const active = !!modules[key];
 
     const card = document.createElement("div");
@@ -876,18 +838,23 @@ function renderModules(){
 
     card.append(heading,description,button);
     list.appendChild(card);
+
   });
 
   document.querySelectorAll("[data-module]").forEach(button=>{
+
     const key = button.dataset.module;
     const active = !!modules[key];
 
     button.textContent = active ? "DISABLE" : "ENABLE";
     button.classList.toggle("active",active);
+
   });
+
 }
 
 async function toggleModule(key){
+
   modules[key] = !modules[key];
 
   const {error} = await client
@@ -912,6 +879,7 @@ async function toggleModule(key){
     moduleNames[key]+" "+(modules[key] ? "enabled" : "disabled"),
     "completed"
   );
+
 }
 
 document.querySelectorAll("[data-module]").forEach(button=>{
@@ -923,6 +891,7 @@ document.querySelectorAll("[data-module]").forEach(button=>{
 /* ACTIVITY LOGS */
 
 async function logActivity(type,description,status){
+
   const {error} = await client
     .from("hexcore_activity_logs")
     .insert({
@@ -933,14 +902,16 @@ async function logActivity(type,description,status){
     });
 
   if(error){
-    console.error("Activity log error:",error);
+    console.error(error);
     return;
   }
 
   await loadLogs();
+
 }
 
 async function loadLogs(){
+
   if(!currentUser) return;
 
   const {data,error} = await client
@@ -967,6 +938,7 @@ async function loadLogs(){
   }
 
   data.forEach(item=>{
+
     const entry = document.createElement("div");
     entry.className = "log";
 
@@ -981,7 +953,9 @@ async function loadLogs(){
 
     entry.append(title,details);
     list.appendChild(entry);
+
   });
+
 }
 
 $("refreshLogs").addEventListener("click",loadLogs);
@@ -989,11 +963,13 @@ $("refreshLogs").addEventListener("click",loadLogs);
 /* NAVIGATION */
 
 function showPage(name){
+
   document.querySelectorAll(".page").forEach(page=>{
     page.classList.remove("active");
   });
 
   const page = $(name+"Page");
+
   if(page) page.classList.add("active");
 
   document.querySelectorAll(".nav button").forEach(button=>{
@@ -1005,6 +981,7 @@ function showPage(name){
 
   if(name==="logs") loadLogs();
   if(name==="modules") renderModules();
+
 }
 
 document.querySelectorAll(".nav button").forEach(button=>{
@@ -1016,6 +993,7 @@ document.querySelectorAll(".nav button").forEach(button=>{
 /* LOGOUT */
 
 $("logoutBtn").addEventListener("click",async()=>{
+
   if(!confirm("Log out of HEXCORE?")) return;
 
   const {error} = await client.auth.signOut();
@@ -1030,21 +1008,24 @@ $("logoutBtn").addEventListener("click",async()=>{
 
   $("app").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
+
 });
 
 /* INITIAL SESSION CHECK */
 
 (async()=>{
-  const {data,error} = await client.auth.getSession();
+
+    const {data,error} = await client.auth.getSession();
 
   if(error){
-    console.error("Session error:",error.message);
+    console.error(error.message);
     return;
   }
 
   if(data.session){
     await loadApplication();
   }
+
 })();
 
 </script>
