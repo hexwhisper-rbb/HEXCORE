@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEXCORE | Activity Queue</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#05090d;
+ color:#e8faff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:20px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+}
+
+.logo{
+ color:#00eaff;
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.subtitle{
+ color:#718995;
+ font-size:11px;
+ margin-top:5px;
+}
+
+button,select,input,textarea{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ border:1px solid #087e91;
+ background:#06212a;
+ color:#00eaff;
+ padding:11px 15px;
+ border-radius:8px;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.logout{
+ border-color:#713b3b;
+ color:#ff7777;
+ background:#210d12;
+}
+
+h2{
+ font-size:17px;
+ margin-bottom:15px;
+ color:#00eaff;
+}
+
+.panel{
+ background:#0a141b;
+ border:1px solid #153541;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:18px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-bottom:18px;
+}
+
+.stat{
+ background:#0b1820;
+ border:1px solid #153541;
+ padding:16px;
+ border-radius:10px;
+}
+
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:#00eaff;
+ margin-top:8px;
+}
+
+.stat span{
+ font-size:11px;
+ color:#8298a3;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#050d13;
+ border:1px solid #254451;
+ border-radius:8px;
+ color:white;
+ margin:8px 0 14px;
+ outline:none;
+}
+
+textarea{
+ min-height:90px;
+ resize:vertical;
+}
+
+label{
+ color:#9db4bf;
+ font-size:12px;
+}
+
+.primary{
+ width:100%;
+ background:#00d5e8;
+ color:#001116;
+ font-weight:bold;
+ border:0;
+}
+
+.task{
+ border:1px solid #1b3945;
+ background:#071118;
+ border-radius:9px;
+ padding:14px;
+ margin-top:12px;
+}
+
+.task-title{
+ color:#00eaff;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.task-content{
+ color:#b4c7d0;
+ font-size:13px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ margin:10px 0;
+}
+
+.meta{
+ font-size:11px;
+ color:#718995;
+ margin:8px 0;
+}
+
+.status{
+ display:inline-block;
+ font-size:10px;
+ padding:5px 8px;
+ border-radius:20px;
+ background:#18303b;
+ color:#b8eaff;
+ margin-bottom:8px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+
+.actions button{
+ font-size:11px;
+ padding:8px 10px;
+}
+
+.danger{
+ color:#ff7777;
+ border-color:#733d45;
+ background:#220e14;
+}
+
+.empty{
+ color:#718995;
+ font-size:13px;
+ text-align:center;
+ padding:25px 5px;
+}
+
+#message{
+ color:#00eaff;
+ font-size:12px;
+ margin-bottom:12px;
+}
+
+footer{
+ text-align:center;
+ color:#526873;
+ font-size:10px;
+ padding:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">HEXCORE</div>
+  <div class="subtitle">ACTIVITY CONTROL SYSTEM</div>
+ </div>
+ <button class="logout" id="logoutBtn">LOGOUT</button>
+</header>
+
+<div id="message">INITIALIZING ACTIVITY ENGINE...</div>
+
+<section class="stats">
+ <div class="stat">
+  <span>TOTAL TASKS</span>
+  <strong id="totalCount">0</strong>
+ </div>
+ <div class="stat">
+  <span>PENDING</span>
+  <strong id="pendingCount">0</strong>
+ </div>
+ <div class="stat">
+  <span>APPROVED</span>
+  <strong id="approvedCount">0</strong>
+ </div>
+ <div class="stat">
+  <span>COMPLETED</span>
+  <strong id="completedCount">0</strong>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>CREATE ACTIVITY TASK</h2>
+
+ <label>Activity Type</label>
+ <select id="actionType">
+  <option value="message_reply">Message Reply</option>
+  <option value="guestbook_reply">Guestbook Reply</option>
+  <option value="shout">Shout</option>
+  <option value="reward_check">Reward Check</option>
+  <option value="profile_interaction">Profile Interaction</option>
+ </select>
+
+ <label>Task Details</label>
+ <textarea id="taskContent" placeholder="Describe what you want to do..."></textarea>
+
+ <button class="primary" id="createBtn">ADD TASK TO QUEUE</button>
+</section>
+
+<section class="panel">
+ <h2>ACTIVITY QUEUE</h2>
+ <button id="refreshBtn">REFRESH TASKS</button>
+ <div id="taskList">
+  <div class="empty">Loading tasks...</div>
+ </div>
+</section>
+
+<footer>
+ HEXCORE • CODE × CONNECT × AUTOMATE
+<br>
+POWERED BY HEXWHISPER
+</footer>
+
+<script>
+const SUPABASE_URL = "https://sxgxlxbrphhvpsssgglq.supabase.co";
+
+// Paste the SAME publishable key used in index.html.
+// Never put a Supabase secret key here.
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const client = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const FOUNDER_UID = "b0b907b4-2c55-4853-8e03-40289310dd22";
+
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(text){
+ $("message").textContent = text;
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+async function initialize(){
+
+ const {data,error} = await client.auth.getSession();
+
+ if(error || !data.session){
+  location.href = "index.html";
+  return;
+ }
+
+ currentUser = data.session.user;
+
+ if(currentUser.id !== FOUNDER_UID){
+  await client.auth.signOut();
+  location.href = "index.html";
+  return;
+ }
+
+ showMessage("FOUNDER ACCESS VERIFIED");
+ await loadTasks();
+}
+
+async function loadTasks(){
+
+ showMessage("LOADING ACTIVITY QUEUE...");
+
+ const {data,error} = await client
+  .from("hexcore_action_queue")
+  .select("*")
+  .eq("owner_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  showMessage("ERROR: " + error.message);
+  return;
+ }
+
+ updateStats(data || []);
+ renderTasks(data || []);
+
+ showMessage("ACTIVITY ENGINE ONLINE");
+}
+
+function updateStats(tasks){
+
+ $("totalCount").textContent = tasks.length;
+
+ $("pendingCount").textContent =
+  tasks.filter(t => t.status === "pending").length;
+
+ $("approvedCount").textContent =
+  tasks.filter(t => t.status === "approved").length;
+
+ $("completedCount").textContent =
+  tasks.filter(t => t.status === "completed").length;
+}
+
+function renderTasks(tasks){
+
+ const list = $("taskList");
+
+ if(!tasks.length){
+  list.innerHTML = '<div class="empty">NO ACTIVITY TASKS FOUND</div>';
+  return;
+ }
+
+ list.innerHTML = tasks.map(task => `
+  <div class="task">
+   <div class="task-title">
+    ${escapeHTML(task.action_type.replaceAll("_"," ").toUpperCase())}
+   </div>
+
+   <span class="status">
+    ${escapeHTML(task.status.toUpperCase())}
+   </span>
+
+   <div class="task-content">
+    ${escapeHTML(task.content || "No details provided")}
+   </div>
+
+   <div class="meta">
+    ${escapeHTML(new Date(task.created_at).toLocaleString())}
+   </div>
+
+   <div class="actions">
+    ${task.status === "pending" ? `
+     <button onclick="changeStatus('${task.id}','approved')">
+      APPROVE
+     </button>
+     <button class="danger" onclick="changeStatus('${task.id}','rejected')">
+      REJECT
+     </button>
+    ` : ""}
+
+    ${task.status === "approved" ? `
+     <button onclick="changeStatus('${task.id}','completed')">
+      MARK COMPLETED
+     </button>
+     <button class="danger" onclick="changeStatus('${task.id}','failed')">
+      MARK FAILED
+     </button>
+    ` : ""}
+   </div>
+  </div>
+ `).join("");
+}
+
+async function createTask(){
+
+ const type = $("actionType").value;
+ const content = $("taskContent").value.trim();
+
+ if(!content){
+  showMessage("PLEASE ENTER TASK DETAILS");
+  return;
+ }
+
+ $("createBtn").disabled = true;
+
+ const {error} = await client
+  .from("hexcore_action_queue")
+  .insert({
+   owner_id:currentUser.id,
+   action_type:type,
+   content:content,
+   status:"pending"
+  });
+
+ $("createBtn").disabled = false;
+
+ if(error){
+  showMessage("TASK ERROR: " + error.message);
+  return;
+ }
+
+ $("taskContent").value = "";
+
+ showMessage("TASK ADDED SUCCESSFULLY");
+ await loadTasks();
+}
+
+async function changeStatus(id,status){
+
+ const {error} = await client
+  .from("hexcore_action_queue")
+  .update({status:status})
+  .eq("id",id)
+  .eq("owner_id",currentUser.id);
+
+ if(error){
+  showMessage("UPDATE ERROR: " + error.message);
+  return;
+ }
+
+ showMessage("TASK STATUS UPDATED");
+ await loadTasks();
+}
+
+$("createBtn").addEventListener("click",createTask);
+
+$("refreshBtn").addEventListener("click",loadTasks);
+
+$("logoutBtn").addEventListener("click",async()=>{
+ await client.auth.signOut();
+ location.href = "index.html";
+});
+
+initialize();
+</script>
+
+</body>
+</html>
