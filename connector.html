@@ -3,242 +3,480 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEXCORE | ChatLanka Connector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEXCORE | Mini Browser</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#040907;
- color:#eafff0;
- font-family:Arial,sans-serif;
- min-height:100vh;
- padding:20px;
+:root {
+  --bg:#080b09;
+  --panel:#101612;
+  --line:#26352b;
+  --green:#36e879;
+  --text:#e8f1e9;
+  --muted:#819187;
+  --red:#ff6262;
 }
 
-.container{
- max-width:520px;
- margin:35px auto;
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
-.logo{
- text-align:center;
- color:#55ff91;
- font-size:29px;
- font-weight:900;
- letter-spacing:4px;
+header {
+  padding:17px;
+  border-bottom:1px solid var(--line);
+  background:#0c110e;
 }
 
-.subtitle{
- text-align:center;
- color:#789889;
- font-size:11px;
- letter-spacing:2px;
- margin:10px 0 30px;
+.brand {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:3px;
 }
 
-.panel{
- background:#0a1510;
- border:1px solid #18502f;
- border-radius:15px;
- padding:20px;
- box-shadow:0 0 25px #00ff5520;
+.brand span { color:var(--green); }
+
+.subtitle {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
 }
 
-h2{
- font-size:18px;
- margin-bottom:10px;
+main {
+  width:100%;
+  max-width:1000px;
+  margin:auto;
+  padding:14px;
 }
 
-.description{
- color:#91a99a;
- font-size:13px;
- line-height:1.6;
- margin-bottom:22px;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:13px;
 }
 
-label{
- display:block;
- color:#62ff9c;
- font-size:11px;
- letter-spacing:1px;
- margin:18px 0 9px;
+.status {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
 }
 
-input{
- width:100%;
- padding:14px;
- background:#030906;
- border:1px solid #245b3a;
- border-radius:9px;
- color:white;
- outline:none;
- font-size:13px;
+.status.good { color:var(--green); }
+.status.bad { color:var(--red); }
+
+.address-row {
+  display:flex;
+  gap:7px;
+  margin-top:12px;
 }
 
-button{
- width:100%;
- padding:14px;
- border:0;
- border-radius:9px;
- margin-top:13px;
- background:#39e879;
- color:#001b09;
- font-weight:bold;
- font-size:13px;
- cursor:pointer;
+input {
+  min-width:0;
+  flex:1;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#080d09;
+  color:white;
+  outline:none;
+  font-size:13px;
 }
 
-button.secondary{
- background:#14271b;
- color:#8cffb1;
- border:1px solid #28583b;
+input:focus { border-color:var(--green); }
+
+button {
+  border:1px solid var(--line);
+  background:#17221a;
+  color:var(--text);
+  padding:11px 13px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.status{
- margin-top:20px;
- padding:14px;
- border-radius:9px;
- background:#061c10;
- border:1px solid #174b2c;
- font-size:12px;
- line-height:1.8;
- overflow-wrap:anywhere;
+button:active { transform:scale(.97); }
+
+button.primary {
+  background:var(--green);
+  color:#061009;
+  border-color:var(--green);
 }
 
-.status strong{color:#62ff9c}
-
-.info{
- color:#849d8e;
- font-size:11px;
- line-height:1.7;
- margin-top:17px;
+button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
 }
 
-.footer{
- text-align:center;
- color:#526c5c;
- font-size:10px;
- margin-top:25px;
- letter-spacing:2px;
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.controls button {
+  flex:1;
+  min-width:65px;
+  font-size:12px;
+}
+
+.browser-frame {
+  height:65vh;
+  min-height:350px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+}
+
+.frame-title {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11px;
+  color:var(--muted);
+  padding:10px 2px;
+}
+
+.notice {
+  font-size:12px;
+  color:#a8b5aa;
+  line-height:1.6;
+}
+
+.small {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:20px;
+  letter-spacing:1px;
+}
+
+@media(max-width:450px) {
+  .address-row { flex-wrap:wrap; }
+  .address-row input { flex-basis:100%; }
+  .address-row button { flex:1; }
+  .browser-frame { height:62vh; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
- <div class="logo">HEXCORE</div>
- <div class="subtitle">CODE × CONNECT × AUTOMATE</div>
+<header>
+  <div class="brand">HEX<span>CORE</span></div>
+  <div class="subtitle">CODE × CONNECT × AUTOMATE</div>
+</header>
 
- <div class="panel">
+<main>
 
-  <h2>ChatLanka Connector</h2>
+  <section class="panel">
+    <strong>FOUNDER SECURITY</strong>
+    <p id="authStatus" class="status">Checking Supabase session...</p>
+  </section>
 
-  <p class="description">
-   Connect your HEXCORE workspace to your
-   ChatLanka profile through a validated profile URL.
-  </p>
+  <section id="browserArea" style="display:none">
 
-  <label>CHATLANKA PROFILE URL</label>
+    <section class="panel">
+      <strong>HEXCORE MINI BROWSER</strong>
 
-  <input
-   id="profileUrl"
-   type="url"
-   value="https://www.chatlanka.com/site.home?action=viewuser&amp;who=14685&amp;siid=9f1d5e969c1ee8759f83d10b852b3de2"
-   autocomplete="off"
-  >
+      <div class="address-row">
+        <input
+          id="address"
+          type="url"
+          placeholder="Enter an HTTPS website address"
+          autocomplete="url"
+          spellcheck="false"
+        >
+        <button class="primary" id="goButton">GO</button>
+      </div>
 
-  <button id="connectButton">
-   OPEN MY CHATLANKA PROFILE
-  </button>
+      <div class="controls">
+        <button id="backButton" disabled>← BACK</button>
+        <button id="forwardButton" disabled>FORWARD →</button>
+        <button id="reloadButton">↻ RELOAD</button>
+        <button id="homeButton">⌂ HOME</button>
+        <button id="chromeButton">OPEN IN CHROME ↗</button>
+      </div>
+    </section>
 
-  <button class="secondary" id="validateButton">
-   VALIDATE PROFILE URL
-  </button>
+    <section class="panel">
+      <div class="frame-title">
+        <span id="pageStatus">Browser ready</span>
+        <span>HEXCORE WEB VIEW</span>
+      </div>
 
-  <div class="status" id="status">
-   <strong>● READY</strong><br>
-   Profile URL loaded.<br>
-   Account authentication: Not verified.
-  </div>
+      <div class="browser-frame">
+        <iframe
+          id="webFrame"
+          title="HEXCORE Mini Browser"
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
+        ></iframe>
+      </div>
+    </section>
 
-  <p class="info">
-   HEXCORE currently opens your profile in a separate
-   browser tab. This does not establish an authenticated
-   API connection or enable automated account actions.
-   Keep ChatLanka security protections enabled.
-  </p>
+    <section class="panel">
+      <strong>CONNECTION NOTES</strong>
+      <p class="notice">
+        Some websites prevent their pages from appearing inside other
+        websites. If the browser shows a blank page or an error,
+        use OPEN IN CHROME.
+      </p>
+      <p class="small">
+        HEXCORE does not read your external browser cookies, passwords
+        or private login sessions. Website navigation inside the frame
+        may not update the address bar or browser history.
+      </p>
+    </section>
 
- </div>
+  </section>
 
- <div class="footer">
-  HEXWHISPER ENGINE · HEXCORE
- </div>
+  <section id="blockedArea" class="panel" style="display:none">
+    <strong>FOUNDER ACCESS REQUIRED</strong>
+    <p class="notice">
+      Your founder account could not be verified.
+      Sign in to HEXCORE again from the main dashboard.
+    </p>
+  </section>
 
-</div>
+</main>
+
+<footer>
+  POWERED BY HEXWHISPER · HEXCORE SYSTEM
+</footer>
 
 <script>
-const profileUrl = document.getElementById("profileUrl");
-const statusBox = document.getElementById("status");
+"use strict";
 
-const expectedHost = "www.chatlanka.com";
+/* ==================================
+   HEXCORE SUPABASE CONFIGURATION
+================================== */
 
-function validateProfile(){
- try{
-  const url = new URL(profileUrl.value.trim());
+const SUPABASE_URL =
+  "https://sxgxlxbrphhvpsssgglq.supabase.co";
 
-  if(
-   url.protocol !== "https:" ||
-   url.hostname !== expectedHost ||
-   url.pathname !== "/site.home" ||
-   url.searchParams.get("action") !== "viewuser" ||
-   !url.searchParams.get("who")
-  ){
-   throw new Error("Invalid ChatLanka profile URL.");
-  }
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_LNpLynDxLEXzW9NQD7-RUw_QVFxASwT";
 
-  statusBox.innerHTML =
-   "<strong>● URL VALID</strong><br>" +
-   "ChatLanka profile address accepted.<br>" +
-   "Account authentication: Not verified.";
+const FOUNDER_UID =
+  "b0b907b4-2c55-4853-8e03-40289310dd22";
 
-  return url.href;
+const HOME_URL = "https://www.chatlanka.com/";
 
- }catch(error){
-  statusBox.innerHTML =
-   "<strong>● VALIDATION FAILED</strong><br>" +
-   "Enter a valid ChatLanka profile URL.";
+/* ==================================
+   SUPABASE CLIENT
+================================== */
 
-  return null;
- }
+const authStatus = document.getElementById("authStatus");
+const browserArea = document.getElementById("browserArea");
+const blockedArea = document.getElementById("blockedArea");
+
+let client = null;
+
+function showBlocked(message) {
+  authStatus.textContent = message;
+  authStatus.className = "status bad";
+  browserArea.style.display = "none";
+  blockedArea.style.display = "block";
 }
 
-document.getElementById("validateButton")
-.addEventListener("click",validateProfile);
+async function verifyFounder() {
+  try {
+    if (
+      !window.supabase ||
+      SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")
+    ) {
+      showBlocked("Supabase configuration is incomplete.");
+      return;
+    }
 
-document.getElementById("connectButton")
-.addEventListener("click",()=>{
- const url = validateProfile();
+    client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
 
- if(!url) return;
+    const { data, error } = await client.auth.getUser();
 
- const newTab = window.open(url,"_blank");
+    if (error || !data.user) {
+      showBlocked("No active founder session. Sign in again.");
+      return;
+    }
 
- if(newTab){
-  statusBox.innerHTML =
-   "<strong>● PROFILE OPENED</strong><br>" +
-   "ChatLanka opened in a new tab.<br>" +
-   "API connection: Not established.";
- }else{
-  statusBox.innerHTML =
-   "<strong>● POPUP BLOCKED</strong><br>" +
-   "Allow popups for HEXCORE and try again.";
- }
+    if (data.user.id !== FOUNDER_UID) {
+      showBlocked("Access denied. Founder account only.");
+      return;
+    }
+
+    authStatus.textContent = "FOUNDER VERIFIED · SUPABASE CONNECTED";
+    authStatus.className = "status good";
+
+    blockedArea.style.display = "none";
+    browserArea.style.display = "block";
+
+    loadHome();
+
+  } catch (error) {
+    console.error(error);
+    showBlocked("Unable to verify Supabase connection.");
+  }
+}
+
+/* ==================================
+   MINI BROWSER
+================================== */
+
+const address = document.getElementById("address");
+const frame = document.getElementById("webFrame");
+const pageStatus = document.getElementById("pageStatus");
+
+const backButton = document.getElementById("backButton");
+const forwardButton = document.getElementById("forwardButton");
+
+let historyList = [];
+let historyIndex = -1;
+
+function normalizeURL(value) {
+  let raw = value.trim();
+
+  if (!raw) {
+    throw new Error("Enter a website address.");
+  }
+
+  if (!/^https:\/\//i.test(raw)) {
+    raw = "https://" + raw;
+  }
+
+  const parsed = new URL(raw);
+
+  if (parsed.protocol !== "https:") {
+    throw new Error("Only HTTPS websites are allowed.");
+  }
+
+  if (!parsed.hostname.includes(".")) {
+    throw new Error("Enter a valid website address.");
+  }
+
+  return parsed.href;
+}
+
+function updateControls() {
+  backButton.disabled = historyIndex <= 0;
+
+  forwardButton.disabled =
+    historyIndex >= historyList.length - 1;
+}
+
+function navigateTo(value, saveHistory = true) {
+  try {
+    const url = normalizeURL(value);
+
+    address.value = url;
+    pageStatus.textContent = "Opening website...";
+    
+    if (saveHistory) {
+      historyList = historyList.slice(0, historyIndex + 1);
+      historyList.push(url);
+      historyIndex = historyList.length - 1;
+    }
+
+    updateControls();
+    frame.src = url;
+
+  } catch (error) {
+    pageStatus.textContent = error.message;
+  }
+}
+
+function loadHome() {
+  navigateTo(HOME_URL);
+}
+
+document.getElementById("goButton").addEventListener("click", () => {
+  navigateTo(address.value);
 });
+
+address.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    navigateTo(address.value);
+  }
+});
+
+backButton.addEventListener("click", () => {
+  if (historyIndex > 0) {
+    historyIndex--;
+    navigateTo(historyList[historyIndex], false);
+    updateControls();
+  }
+});
+
+forwardButton.addEventListener("click", () => {
+  if (historyIndex < historyList.length - 1) {
+    historyIndex++;
+    navigateTo(historyList[historyIndex], false);
+    updateControls();
+  }
+});
+
+document.getElementById("reloadButton").addEventListener("click", () => {
+  if (historyIndex >= 0) {
+    frame.src = historyList[historyIndex];
+    pageStatus.textContent = "Reloading page...";
+  }
+});
+
+document.getElementById("homeButton").addEventListener("click", loadHome);
+
+document.getElementById("chromeButton").addEventListener("click", () => {
+  if (historyIndex < 0) {
+    pageStatus.textContent = "Open a website first.";
+    return;
+  }
+
+  const url = historyList[historyIndex];
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
+frame.addEventListener("load", () => {
+  pageStatus.textContent =
+    "Page load event received. If blank, the site may block embedding.";
+});
+
+/* ==================================
+   START HEXCORE
+================================== */
+
+verifyFounder();
 </script>
 
 </body>
-  </html>
-  
+</html>
