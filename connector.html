@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXCORE | ChatLanka Connector</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#040907;
+ color:#eafff0;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:20px;
+}
+
+.container{
+ max-width:520px;
+ margin:35px auto;
+}
+
+.logo{
+ text-align:center;
+ color:#55ff91;
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:4px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#789889;
+ font-size:11px;
+ letter-spacing:2px;
+ margin:10px 0 30px;
+}
+
+.panel{
+ background:#0a1510;
+ border:1px solid #18502f;
+ border-radius:15px;
+ padding:20px;
+ box-shadow:0 0 25px #00ff5520;
+}
+
+h2{
+ font-size:18px;
+ margin-bottom:10px;
+}
+
+.description{
+ color:#91a99a;
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:22px;
+}
+
+label{
+ display:block;
+ color:#62ff9c;
+ font-size:11px;
+ letter-spacing:1px;
+ margin:18px 0 9px;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ background:#030906;
+ border:1px solid #245b3a;
+ border-radius:9px;
+ color:white;
+ outline:none;
+ font-size:13px;
+}
+
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ margin-top:13px;
+ background:#39e879;
+ color:#001b09;
+ font-weight:bold;
+ font-size:13px;
+ cursor:pointer;
+}
+
+button.secondary{
+ background:#14271b;
+ color:#8cffb1;
+ border:1px solid #28583b;
+}
+
+.status{
+ margin-top:20px;
+ padding:14px;
+ border-radius:9px;
+ background:#061c10;
+ border:1px solid #174b2c;
+ font-size:12px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.status strong{color:#62ff9c}
+
+.info{
+ color:#849d8e;
+ font-size:11px;
+ line-height:1.7;
+ margin-top:17px;
+}
+
+.footer{
+ text-align:center;
+ color:#526c5c;
+ font-size:10px;
+ margin-top:25px;
+ letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="logo">HEXCORE</div>
+ <div class="subtitle">CODE × CONNECT × AUTOMATE</div>
+
+ <div class="panel">
+
+  <h2>ChatLanka Connector</h2>
+
+  <p class="description">
+   Connect your HEXCORE workspace to your
+   ChatLanka profile through a validated profile URL.
+  </p>
+
+  <label>CHATLANKA PROFILE URL</label>
+
+  <input
+   id="profileUrl"
+   type="url"
+   value="https://www.chatlanka.com/site.home?action=viewuser&amp;who=14685&amp;siid=9f1d5e969c1ee8759f83d10b852b3de2"
+   autocomplete="off"
+  >
+
+  <button id="connectButton">
+   OPEN MY CHATLANKA PROFILE
+  </button>
+
+  <button class="secondary" id="validateButton">
+   VALIDATE PROFILE URL
+  </button>
+
+  <div class="status" id="status">
+   <strong>● READY</strong><br>
+   Profile URL loaded.<br>
+   Account authentication: Not verified.
+  </div>
+
+  <p class="info">
+   HEXCORE currently opens your profile in a separate
+   browser tab. This does not establish an authenticated
+   API connection or enable automated account actions.
+   Keep ChatLanka security protections enabled.
+  </p>
+
+ </div>
+
+ <div class="footer">
+  HEXWHISPER ENGINE · HEXCORE
+ </div>
+
+</div>
+
+<script>
+const profileUrl = document.getElementById("profileUrl");
+const statusBox = document.getElementById("status");
+
+const expectedHost = "www.chatlanka.com";
+
+function validateProfile(){
+ try{
+  const url = new URL(profileUrl.value.trim());
+
+  if(
+   url.protocol !== "https:" ||
+   url.hostname !== expectedHost ||
+   url.pathname !== "/site.home" ||
+   url.searchParams.get("action") !== "viewuser" ||
+   !url.searchParams.get("who")
+  ){
+   throw new Error("Invalid ChatLanka profile URL.");
+  }
+
+  statusBox.innerHTML =
+   "<strong>● URL VALID</strong><br>" +
+   "ChatLanka profile address accepted.<br>" +
+   "Account authentication: Not verified.";
+
+  return url.href;
+
+ }catch(error){
+  statusBox.innerHTML =
+   "<strong>● VALIDATION FAILED</strong><br>" +
+   "Enter a valid ChatLanka profile URL.";
+
+  return null;
+ }
+}
+
+document.getElementById("validateButton")
+.addEventListener("click",validateProfile);
+
+document.getElementById("connectButton")
+.addEventListener("click",()=>{
+ const url = validateProfile();
+
+ if(!url) return;
+
+ const newTab = window.open(url,"_blank");
+
+ if(newTab){
+  statusBox.innerHTML =
+   "<strong>● PROFILE OPENED</strong><br>" +
+   "ChatLanka opened in a new tab.<br>" +
+   "API connection: Not established.";
+ }else{
+  statusBox.innerHTML =
+   "<strong>● POPUP BLOCKED</strong><br>" +
+   "Allow popups for HEXCORE and try again.";
+ }
+});
+</script>
+
+</body>
+  </html>
+  
