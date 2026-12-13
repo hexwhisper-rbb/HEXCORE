@@ -3,480 +3,330 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEXCORE | Mini Browser</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXCORE | CONNECTOR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --bg:#080b09;
-  --panel:#101612;
-  --line:#26352b;
-  --green:#36e879;
-  --text:#e8f1e9;
-  --muted:#819187;
-  --red:#ff6262;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030605;color:#c8f5d8;
+ font-family:monospace
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+header{
+ padding:22px 14px;text-align:center;
+ background:#050e09;border-bottom:1px solid #08783c
 }
-
-header {
-  padding:17px;
-  border-bottom:1px solid var(--line);
-  background:#0c110e;
+.logo{font-size:30px;font-weight:bold;color:#00ff75}
+.sub{font-size:10px;color:#4cae72;letter-spacing:3px}
+.container{max-width:950px;margin:auto;padding:12px}
+.panel{
+ background:#07110b;border:1px solid #145b32;
+ padding:15px;border-radius:7px;margin:13px 0
 }
-
-.brand {
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:3px;
+h3{font-size:13px;color:#00ff75}
+input{
+ width:100%;padding:13px;background:#020805;
+ color:#00ff75;border:1px solid #17663a;
+ margin:7px 0;font-family:monospace
 }
-
-.brand span { color:var(--green); }
-
-.subtitle {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:5px;
+button{
+ padding:12px;background:#06351b;color:#00ff75;
+ border:1px solid #00a94f;font-weight:bold;
+ margin:3px;font-family:monospace
 }
-
-main {
-  width:100%;
-  max-width:1000px;
-  margin:auto;
-  padding:14px;
+button:active{background:#00a94f;color:black}
+button:disabled{opacity:.35}
+.controls{display:flex;flex-wrap:wrap;gap:4px}
+.controls button{flex:1;min-width:65px}
+#authStatus{font-size:12px;color:#00ff75}
+.browser{border:1px solid #00b957;background:#000}
+.browserbar{
+ display:flex;flex-wrap:wrap;gap:4px;
+ background:#09170e;padding:7px
 }
-
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:13px;
-  margin-bottom:13px;
+.browserbar button{margin:0}
+.browserbar input{flex:1;min-width:130px;margin:0}
+iframe{
+ width:100%;height:65vh;min-height:380px;
+ border:0;background:white;display:block
 }
-
-.status {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
+#logs{
+ height:145px;overflow:auto;background:#000;
+ color:#00ff75;padding:10px;font-size:11px;
+ line-height:1.7;overflow-wrap:anywhere
 }
-
-.status.good { color:var(--green); }
-.status.bad { color:var(--red); }
-
-.address-row {
-  display:flex;
-  gap:7px;
-  margin-top:12px;
-}
-
-input {
-  min-width:0;
-  flex:1;
-  padding:13px;
-  border-radius:8px;
-  border:1px solid var(--line);
-  background:#080d09;
-  color:white;
-  outline:none;
-  font-size:13px;
-}
-
-input:focus { border-color:var(--green); }
-
-button {
-  border:1px solid var(--line);
-  background:#17221a;
-  color:var(--text);
-  padding:11px 13px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-button:active { transform:scale(.97); }
-
-button.primary {
-  background:var(--green);
-  color:#061009;
-  border-color:var(--green);
-}
-
-button:disabled {
-  opacity:.35;
-  cursor:not-allowed;
-}
-
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:12px;
-}
-
-.controls button {
-  flex:1;
-  min-width:65px;
-  font-size:12px;
-}
-
-.browser-frame {
-  height:65vh;
-  min-height:350px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:10px;
-  overflow:hidden;
-}
-
-iframe {
-  width:100%;
-  height:100%;
-  border:0;
-  background:white;
-}
-
-.frame-title {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:11px;
-  color:var(--muted);
-  padding:10px 2px;
-}
-
-.notice {
-  font-size:12px;
-  color:#a8b5aa;
-  line-height:1.6;
-}
-
-.small {
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-}
-
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  padding:20px;
-  letter-spacing:1px;
-}
-
-@media(max-width:450px) {
-  .address-row { flex-wrap:wrap; }
-  .address-row input { flex-basis:100%; }
-  .address-row button { flex:1; }
-  .browser-frame { height:62vh; }
-}
+.note{font-size:11px;color:#83a58d;line-height:1.6}
+footer{text-align:center;color:#36744d;padding:20px;font-size:10px}
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="brand">HEX<span>CORE</span></div>
-  <div class="subtitle">CODE × CONNECT × AUTOMATE</div>
+ <div class="logo">[ HEXCORE ]</div>
+ <h2>CONNECTOR SYSTEM</h2>
+ <div class="sub">CODE × CONNECT × AUTOMATE</div>
+ <p id="systemStatus">● VERIFYING FOUNDER</p>
 </header>
 
-<main>
+<main class="container">
 
-  <section class="panel">
-    <strong>FOUNDER SECURITY</strong>
-    <p id="authStatus" class="status">Checking Supabase session...</p>
-  </section>
+<section class="panel">
+ <h3>01 // FOUNDER AUTHENTICATION</h3>
+ <p id="authStatus">Checking Supabase session...</p>
+</section>
 
-  <section id="browserArea" style="display:none">
+<div id="workspace" style="display:none">
 
-    <section class="panel">
-      <strong>HEXCORE MINI BROWSER</strong>
+<section class="panel">
+ <h3>02 // CHATLANKA ACCOUNT</h3>
+ <button onclick="openProfile()">OPEN CYBERCODECLOWN PROFILE</button>
+ <button onclick="openChrome()">OPEN IN CHROME</button>
+ <p class="note">
+ The profile shortcut opens your ChatLanka profile.
+ It does not create a new login session.
+ </p>
+</section>
 
-      <div class="address-row">
-        <input
-          id="address"
-          type="url"
-          placeholder="Enter an HTTPS website address"
-          autocomplete="url"
-          spellcheck="false"
-        >
-        <button class="primary" id="goButton">GO</button>
-      </div>
+<section class="panel">
+ <h3>03 // MINI BROWSER</h3>
+ <div class="browser">
+  <div class="browserbar">
+   <button id="back">◀</button>
+   <button id="forward">▶</button>
+   <button id="reload">↻</button>
+   <button id="home">⌂</button>
+   <input id="address" placeholder="Enter HTTPS website">
+   <button id="go">GO</button>
+  </div>
+  <iframe
+   id="frame"
+   title="HEXCORE browser"
+   referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+ </div>
+ <p id="browserStatus" class="note">BROWSER READY</p>
+</section>
 
-      <div class="controls">
-        <button id="backButton" disabled>← BACK</button>
-        <button id="forwardButton" disabled>FORWARD →</button>
-        <button id="reloadButton">↻ RELOAD</button>
-        <button id="homeButton">⌂ HOME</button>
-        <button id="chromeButton">OPEN IN CHROME ↗</button>
-      </div>
-    </section>
+<section class="panel">
+ <h3>04 // CONNECTION MONITOR</h3>
+ <p id="connectionStatus">WAITING FOR WEBSITE</p>
+ <p class="note">
+ A frame load event does not prove that a website has accepted
+ embedding or that its login session is available.
+ </p>
+</section>
 
-    <section class="panel">
-      <div class="frame-title">
-        <span id="pageStatus">Browser ready</span>
-        <span>HEXCORE WEB VIEW</span>
-      </div>
+<section class="panel">
+ <h3>05 // ACTIVITY TERMINAL</h3>
+ <div id="logs">[SYSTEM] HEXCORE connector initialized.</div>
+ <button id="clearLogs">CLEAR LOGS</button>
+</section>
 
-      <div class="browser-frame">
-        <iframe
-          id="webFrame"
-          title="HEXCORE Mini Browser"
-          referrerpolicy="no-referrer"
-          sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
-        ></iframe>
-      </div>
-    </section>
+</div>
 
-    <section class="panel">
-      <strong>CONNECTION NOTES</strong>
-      <p class="notice">
-        Some websites prevent their pages from appearing inside other
-        websites. If the browser shows a blank page or an error,
-        use OPEN IN CHROME.
-      </p>
-      <p class="small">
-        HEXCORE does not read your external browser cookies, passwords
-        or private login sessions. Website navigation inside the frame
-        may not update the address bar or browser history.
-      </p>
-    </section>
-
-  </section>
-
-  <section id="blockedArea" class="panel" style="display:none">
-    <strong>FOUNDER ACCESS REQUIRED</strong>
-    <p class="notice">
-      Your founder account could not be verified.
-      Sign in to HEXCORE again from the main dashboard.
-    </p>
-  </section>
+<section id="blocked" class="panel" style="display:none">
+ <h3>ACCESS DENIED</h3>
+ <p class="note">Founder authentication is required. Return to the dashboard and sign in.</p>
+</section>
 
 </main>
 
-<footer>
-  POWERED BY HEXWHISPER · HEXCORE SYSTEM
-</footer>
+<footer>HEXCORE · POWERED BY HEXWHISPER</footer>
 
 <script>
 "use strict";
 
-/* ==================================
-   HEXCORE SUPABASE CONFIGURATION
-================================== */
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
-  "https://sxgxlxbrphhvpsssgglq.supabase.co";
+"https://sxgxlxbrphhvpsssgglq.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_LNpLynDxLEXzW9NQD7-RUw_QVFxASwT";
+const SUPABASE_KEY =
+"PASTE_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 const FOUNDER_UID =
-  "b0b907b4-2c55-4853-8e03-40289310dd22";
+"b0b907b4-2c55-4853-8e03-40289310dd22";
 
-const HOME_URL = "https://www.chatlanka.com/";
+const CHATLANKA_PROFILE =
+"https://www.chatlanka.com/site.home?action=viewuser&who=14685";
 
-/* ==================================
-   SUPABASE CLIENT
-================================== */
+const CHATLANKA_HOME =
+"https://www.chatlanka.com/";
 
-const authStatus = document.getElementById("authStatus");
-const browserArea = document.getElementById("browserArea");
-const blockedArea = document.getElementById("blockedArea");
+let db=null;
+let historyList=[];
+let historyIndex=-1;
+let currentURL="";
 
-let client = null;
+const $=id=>document.getElementById(id);
 
-function showBlocked(message) {
-  authStatus.textContent = message;
-  authStatus.className = "status bad";
-  browserArea.style.display = "none";
-  blockedArea.style.display = "block";
+function log(message){
+ const line=document.createElement("div");
+ line.textContent="[ "+new Date().toLocaleTimeString()+" ] "+message;
+ $("logs").appendChild(line);
+ $("logs").scrollTop=$("logs").scrollHeight;
 }
 
-async function verifyFounder() {
-  try {
-    if (
-      !window.supabase ||
-      SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")
-    ) {
-      showBlocked("Supabase configuration is incomplete.");
-      return;
+/* FOUNDER VERIFICATION */
+
+async function authenticate(){
+ try{
+  if(!window.supabase || SUPABASE_KEY.includes("PASTE_")){
+   throw new Error("Supabase publishable key is missing.");
+  }
+
+  db=window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY,
+   {
+    auth:{
+     persistSession:true,
+     autoRefreshToken:true
     }
+   }
+  );
 
-    client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY,
-      {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true
-        }
-      }
-    );
+  const {data,error}=await db.auth.getUser();
 
-    const { data, error } = await client.auth.getUser();
-
-    if (error || !data.user) {
-      showBlocked("No active founder session. Sign in again.");
-      return;
-    }
-
-    if (data.user.id !== FOUNDER_UID) {
-      showBlocked("Access denied. Founder account only.");
-      return;
-    }
-
-    authStatus.textContent = "FOUNDER VERIFIED · SUPABASE CONNECTED";
-    authStatus.className = "status good";
-
-    blockedArea.style.display = "none";
-    browserArea.style.display = "block";
-
-    loadHome();
-
-  } catch (error) {
-    console.error(error);
-    showBlocked("Unable to verify Supabase connection.");
+  if(error || !data.user){
+   throw new Error("No active founder session.");
   }
+
+  if(data.user.id!==FOUNDER_UID){
+   throw new Error("This account is not authorized.");
+  }
+
+  $("authStatus").textContent="FOUNDER VERIFIED";
+  $("systemStatus").textContent="● HEXCORE ONLINE";
+  $("workspace").style.display="block";
+
+  log("Founder authentication successful.");
+  navigate(CHATLANKA_HOME);
+
+ }catch(error){
+  console.error(error);
+  $("authStatus").textContent=error.message;
+  $("systemStatus").textContent="● ACCESS DENIED";
+  $("blocked").style.display="block";
+ }
 }
 
-/* ==================================
-   MINI BROWSER
-================================== */
+/* BROWSER ENGINE */
 
-const address = document.getElementById("address");
-const frame = document.getElementById("webFrame");
-const pageStatus = document.getElementById("pageStatus");
+function normalizeURL(value){
+ let input=value.trim();
 
-const backButton = document.getElementById("backButton");
-const forwardButton = document.getElementById("forwardButton");
+ if(!input) throw new Error("Enter a website address.");
 
-let historyList = [];
-let historyIndex = -1;
+ if(!/^https:\/\//i.test(input)){
+  input="https://"+input;
+ }
 
-function normalizeURL(value) {
-  let raw = value.trim();
+ const url=new URL(input);
 
-  if (!raw) {
-    throw new Error("Enter a website address.");
-  }
+ if(url.protocol!=="https:"){
+  throw new Error("HTTPS websites only.");
+ }
 
-  if (!/^https:\/\//i.test(raw)) {
-    raw = "https://" + raw;
-  }
-
-  const parsed = new URL(raw);
-
-  if (parsed.protocol !== "https:") {
-    throw new Error("Only HTTPS websites are allowed.");
-  }
-
-  if (!parsed.hostname.includes(".")) {
-    throw new Error("Enter a valid website address.");
-  }
-
-  return parsed.href;
+ return url.href;
 }
 
-function updateControls() {
-  backButton.disabled = historyIndex <= 0;
+function navigate(value,save=true){
+ try{
+  const url=normalizeURL(value);
 
-  forwardButton.disabled =
-    historyIndex >= historyList.length - 1;
+  currentURL=url;
+  $("address").value=url;
+  $("browserStatus").textContent="REQUESTING: "+url;
+  $("connectionStatus").textContent="NAVIGATION REQUEST SENT";
+
+  if(save){
+   historyList=historyList.slice(0,historyIndex+1);
+   historyList.push(url);
+   historyIndex++;
+  }
+
+  $("frame").src=url;
+  updateHistoryButtons();
+  log("Navigation requested: "+new URL(url).hostname);
+
+ }catch(error){
+  $("browserStatus").textContent=error.message;
+  log("Navigation error: "+error.message);
+ }
 }
 
-function navigateTo(value, saveHistory = true) {
-  try {
-    const url = normalizeURL(value);
-
-    address.value = url;
-    pageStatus.textContent = "Opening website...";
-    
-    if (saveHistory) {
-      historyList = historyList.slice(0, historyIndex + 1);
-      historyList.push(url);
-      historyIndex = historyList.length - 1;
-    }
-
-    updateControls();
-    frame.src = url;
-
-  } catch (error) {
-    pageStatus.textContent = error.message;
-  }
+function updateHistoryButtons(){
+ $("back").disabled=historyIndex<=0;
+ $("forward").disabled=historyIndex>=historyList.length-1;
 }
 
-function loadHome() {
-  navigateTo(HOME_URL);
+function goBack(){
+ if(historyIndex>0){
+  historyIndex--;
+  navigate(historyList[historyIndex],false);
+ }
 }
 
-document.getElementById("goButton").addEventListener("click", () => {
-  navigateTo(address.value);
+function goForward(){
+ if(historyIndex<historyList.length-1){
+  historyIndex++;
+  navigate(historyList[historyIndex],false);
+ }
+}
+
+function reloadPage(){
+ if(!currentURL)return;
+ $("frame").src=currentURL;
+ $("browserStatus").textContent="RELOAD REQUESTED";
+ log("Page reload requested.");
+}
+
+function goHome(){
+ navigate(CHATLANKA_HOME);
+}
+
+function openProfile(){
+ navigate(CHATLANKA_PROFILE);
+}
+
+function openChrome(){
+ if(!currentURL)return;
+ window.open(currentURL,"_blank","noopener,noreferrer");
+ log("External browser requested.");
+}
+
+/* BUTTON EVENTS */
+
+$("go").addEventListener("click",()=>{
+ navigate($("address").value);
 });
 
-address.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    navigateTo(address.value);
-  }
+$("address").addEventListener("keydown",event=>{
+ if(event.key==="Enter")navigate($("address").value);
 });
 
-backButton.addEventListener("click", () => {
-  if (historyIndex > 0) {
-    historyIndex--;
-    navigateTo(historyList[historyIndex], false);
-    updateControls();
-  }
+$("back").addEventListener("click",goBack);
+$("forward").addEventListener("click",goForward);
+$("reload").addEventListener("click",reloadPage);
+$("home").addEventListener("click",goHome);
+$("clearLogs").addEventListener("click",()=>{
+ $("logs").textContent="";
+ log("Terminal cleared.");
 });
 
-forwardButton.addEventListener("click", () => {
-  if (historyIndex < historyList.length - 1) {
-    historyIndex++;
-    navigateTo(historyList[historyIndex], false);
-    updateControls();
-  }
+$("frame").addEventListener("load",()=>{
+ $("connectionStatus").textContent=
+ "FRAME LOAD EVENT RECEIVED";
+ $("browserStatus").textContent=
+ "Page load event received. Check the displayed page.";
 });
 
-document.getElementById("reloadButton").addEventListener("click", () => {
-  if (historyIndex >= 0) {
-    frame.src = historyList[historyIndex];
-    pageStatus.textContent = "Reloading page...";
-  }
-});
+/* START */
 
-document.getElementById("homeButton").addEventListener("click", loadHome);
-
-document.getElementById("chromeButton").addEventListener("click", () => {
-  if (historyIndex < 0) {
-    pageStatus.textContent = "Open a website first.";
-    return;
-  }
-
-  const url = historyList[historyIndex];
-  window.open(url, "_blank", "noopener,noreferrer");
-});
-
-frame.addEventListener("load", () => {
-  pageStatus.textContent =
-    "Page load event received. If blank, the site may block embedding.";
-});
-
-/* ==================================
-   START HEXCORE
-================================== */
-
-verifyFounder();
+authenticate();
 </script>
-
 </body>
-</html>
+  </html>
+  
