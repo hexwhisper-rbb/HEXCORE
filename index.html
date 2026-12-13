@@ -5,495 +5,760 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEXCORE | Founder Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#050907;
+ --panel:#0b1510;
+ --green:#45f58a;
+ --muted:#82998b;
+ --border:#1b4930;
+}
+
 body{
- background:#05090d;color:#e8faff;
- font-family:Arial,sans-serif;min-height:100vh;
+ background:var(--bg);
+ color:#eafff0;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-header{
- padding:18px;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #153541;
- position:sticky;top:0;background:#05090d;z-index:5;
-}
-.logo{font-size:23px;font-weight:900;color:#00eaff;letter-spacing:2px}
-.sub{font-size:10px;color:#718995;margin-top:4px}
-button{
- cursor:pointer;border:1px solid #087e91;
- background:#06212a;color:#00eaff;
- padding:11px 14px;border-radius:8px;
-}
-button:disabled{opacity:.5}
-.logout{color:#ff7777;border-color:#713b3b;background:#210d12}
-main{max-width:850px;margin:auto;padding:18px}
-#message{font-size:12px;color:#00eaff;margin:12px 0}
-.panel{
- background:#0a141b;border:1px solid #153541;
- border-radius:12px;padding:18px;margin-bottom:17px;
-}
-h2{font-size:16px;color:#00eaff;margin-bottom:14px}
-h3{font-size:14px;color:#dffaff;margin-bottom:8px}
-p{font-size:12px;color:#8298a3;line-height:1.6}
-label{font-size:12px;color:#9db4bf}
-input{
- width:100%;padding:13px;margin:8px 0 14px;
- border:1px solid #254451;border-radius:8px;
- background:#050d13;color:white;outline:none;
-}
-.primary{
- background:#00d5e8;color:#001116;border:0;
- font-weight:bold;width:100%;
-}
-.login-wrap{
- max-width:420px;margin:70px auto;padding:20px;
-}
-.login-title{text-align:center;margin-bottom:25px}
-.login-title .logo{font-size:32px}
-.nav{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin-bottom:18px;
-}
-.nav button{min-height:65px;text-align:left}
-.nav strong{display:block;font-size:13px}
-.nav span{display:block;font-size:10px;color:#8caab5;margin-top:5px}
-.stat-grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-}
-.stat{
- background:#071118;border:1px solid #183541;
- padding:15px;border-radius:9px;
-}
-.stat span{font-size:10px;color:#8298a3}
-.stat strong{display:block;color:#00eaff;font-size:23px;margin-top:8px}
-.toggle-row{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:13px 0;border-bottom:1px solid #19313a;
-}
-.toggle-row:last-child{border:0}
-.toggle-row input{width:20px;margin:0;accent-color:#00eaff}
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
 .hidden{display:none!important}
-footer{text-align:center;color:#526873;font-size:10px;padding:25px}
+
+#loginScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+}
+
+.login-box{
+ width:100%;
+ max-width:390px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:27px;
+ box-shadow:0 0 35px #00ff5520;
+}
+
+.logo{
+ color:var(--green);
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:5px;
+ text-align:center;
+}
+
+.tagline{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:2px;
+ margin:10px 0 30px;
+}
+
+.login-box h2{
+ font-size:19px;
+ margin-bottom:8px;
+}
+
+.login-box p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin-bottom:22px;
+}
+
+label{
+ display:block;
+ font-size:11px;
+ color:var(--green);
+ margin:15px 0 8px;
+ letter-spacing:1px;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ background:#030805;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:9px;
+ outline:none;
+}
+
+input:focus{border-color:var(--green)}
+
+.btn{
+ border:0;
+ border-radius:9px;
+ padding:13px 16px;
+ font-weight:bold;
+}
+
+.primary{
+ background:var(--green);
+ color:#001a09;
+ width:100%;
+ margin-top:20px;
+}
+
+.secondary{
+ background:#12251a;
+ border:1px solid var(--border);
+ color:var(--green);
+}
+
+.message{
+ font-size:12px;
+ color:#ff9c9c;
+ margin-top:14px;
+ line-height:1.5;
+}
+
+header{
+ min-height:65px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 18px;
+ gap:12px;
+}
+
+.header-logo{
+ color:var(--green);
+ font-weight:900;
+ letter-spacing:3px;
+ font-size:20px;
+}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.user-label{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.logout{
+ background:#241211;
+ color:#ff9999;
+ border:1px solid #58302b;
+ border-radius:7px;
+ padding:9px 12px;
+ font-size:11px;
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:22px 16px 100px;
+}
+
+.welcome{
+ margin:12px 0 24px;
+}
+
+.welcome h1{
+ font-size:23px;
+ margin-bottom:8px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+
+.status-panel{
+ background:#091b10;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ margin-bottom:22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+
+.status-title{
+ font-size:12px;
+ color:var(--green);
+ font-weight:bold;
+}
+
+.status-description{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:6px;
+}
+
+.online-dot{
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 12px var(--green);
+ flex-shrink:0;
+}
+
+.section-title{
+ font-size:13px;
+ letter-spacing:2px;
+ color:var(--green);
+ margin:25px 0 13px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:17px 14px;
+ min-height:135px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ gap:14px;
+}
+
+.card h3{
+ font-size:14px;
+ margin-bottom:7px;
+}
+
+.card p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+}
+
+.card button{
+ width:100%;
+}
+
+.card-icon{
+ font-size:23px;
+ margin-bottom:12px;
+}
+
+.feature{
+ border-color:#286b40;
+ background:linear-gradient(145deg,#102619,#09130d);
+}
+
+.feature h3{color:var(--green)}
+
+.notice{
+ margin-top:22px;
+ background:#11180f;
+ border:1px solid #514322;
+ border-radius:11px;
+ padding:15px;
+ color:#c8b987;
+ font-size:11px;
+ line-height:1.7;
+}
+
+footer{
+ text-align:center;
+ color:#506557;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:35px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#07100b;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ padding:12px 5px;
+}
+
+.bottom-nav a{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:10px;
+ text-align:center;
+}
+
+.bottom-nav a span{
+ display:block;
+ font-size:18px;
+ margin-bottom:4px;
+}
+
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ main{padding-top:30px}
+ .bottom-nav{display:none}
+}
 </style>
 </head>
 
 <body>
 
-<div id="loginScreen" class="login-wrap">
- <section class="panel">
-  <div class="login-title">
-   <div class="logo">HEXCORE</div>
-   <p>FOUNDER ACCESS TERMINAL</p>
+<!-- FOUNDER LOGIN -->
+
+<section id="loginScreen">
+
+ <div class="login-box">
+
+  <div class="logo">HEXCORE</div>
+
+  <div class="tagline">
+   CODE × CONNECT × AUTOMATE
   </div>
+
+  <h2>Founder Authentication</h2>
+
+  <p>
+   Private access to the HEXCORE operations dashboard.
+   Only the authorized founder account is permitted.
+  </p>
 
   <form id="loginForm">
-   <label>Founder Email</label>
-   <input id="email" type="email" autocomplete="username" required>
 
-   <label>Password</label>
-   <input id="password" type="password" autocomplete="current-password" required>
+   <label>EMAIL ADDRESS</label>
 
-   <button class="primary" id="loginBtn" type="submit">
+   <input
+    id="email"
+    type="email"
+    placeholder="Founder email"
+    autocomplete="username"
+    required
+   >
+
+   <label>PASSWORD</label>
+
+   <input
+    id="password"
+    type="password"
+    placeholder="Enter password"
+    autocomplete="current-password"
+    required
+   >
+
+   <button class="btn primary" id="loginButton" type="submit">
     ACCESS HEXCORE
    </button>
+
   </form>
-  <div id="loginMessage"></div>
- </section>
-</div>
 
-<div id="appScreen" class="hidden">
+  <div class="message" id="loginMessage"></div>
 
-<header>
- <div>
-  <div class="logo">HEXCORE</div>
-  <div class="sub">CODE × CONNECT × AUTOMATE</div>
  </div>
- <button class="logout" id="logoutBtn">LOGOUT</button>
-</header>
 
-<main>
-
-<div id="message">INITIALIZING...</div>
-
-<section class="panel">
- <h2>FOUNDER DASHBOARD</h2>
- <h3>Welcome to HEXCORE</h3>
- <p>Private activity management and bot configuration terminal.</p>
 </section>
 
-<section class="nav">
- <button onclick="location.href='activity.html'">
-  <strong>ACTIVITY QUEUE</strong>
-  <span>Create and manage tasks</span>
- </button>
 
- <button onclick="location.href='logs.html'">
-  <strong>ACTIVITY LOGS</strong>
-  <span>View recorded activities</span>
- </button>
+<!-- MAIN DASHBOARD -->
 
- <button onclick="scrollToSection('settingsPanel')">
-  <strong>BOT SETTINGS</strong>
-  <span>Configure your bot</span>
- </button>
+<section id="dashboard" class="hidden">
 
- <button onclick="location.reload()">
-  <strong>REFRESH DASHBOARD</strong>
-  <span>Reload application data</span>
- </button>
+ <header>
+
+  <div class="header-logo">HEXCORE</div>
+
+  <div class="header-right">
+   <span class="user-label">FOUNDER ACCESS</span>
+
+   <button class="logout" id="logoutButton">
+    LOG OUT
+   </button>
+  </div>
+
+ </header>
+
+
+ <main>
+
+  <div class="welcome">
+   <h1>System Dashboard</h1>
+   <p>
+    Welcome to your private operations centre.
+    Control your workspace from one location.
+   </p>
+  </div>
+
+
+  <div class="status-panel">
+
+   <div>
+    <div class="status-title">
+     ● AUTHENTICATED SESSION
+    </div>
+
+    <div class="status-description">
+     Founder identity verified by Supabase.
+    </div>
+   </div>
+
+   <div class="online-dot"></div>
+
+  </div>
+
+
+  <div class="section-title">
+   CORE OPERATIONS
+  </div>
+
+  <div class="grid">
+
+   <div class="card feature">
+    <div>
+     <div class="card-icon">🌐</div>
+     <h3>ChatLanka Connector</h3>
+     <p>
+      Open and validate your CyberCodeClown profile URL.
+     </p>
+    </div>
+
+    <button class="btn primary"
+     onclick="navigate('connector.html')">
+     OPEN CONNECTOR
+    </button>
+   </div>
+
+
+   <div class="card">
+    <div>
+     <div class="card-icon">⚙️</div>
+     <h3>Activity Engine</h3>
+     <p>
+      Manage queued tasks and monitor their status.
+     </p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="navigate('activity.html')">
+     OPEN ENGINE
+    </button>
+   </div>
+
+
+   <div class="card">
+    <div>
+     <div class="card-icon">📋</div>
+     <h3>Activity Logs</h3>
+     <p>
+      Review recorded activities and task updates.
+     </p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="navigate('logs.html')">
+     VIEW LOGS
+    </button>
+   </div>
+
+
+   <div class="card">
+    <div>
+     <div class="card-icon">💬</div>
+     <h3>Reply Engine</h3>
+     <p>
+      Prepare database-driven reply templates.
+     </p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="showNotice('Reply Engine is the next development module.')">
+     COMING NEXT
+    </button>
+   </div>
+
+
+   <div class="card">
+    <div>
+     <div class="card-icon">🗄️</div>
+     <h3>Database</h3>
+     <p>
+      HEXCORE uses Supabase for authentication and task storage.
+     </p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="showNotice('Database connection is managed through Supabase.')">
+     SYSTEM INFO
+    </button>
+   </div>
+
+
+   <div class="card">
+    <div>
+     <div class="card-icon">🔐</div>
+     <h3>Security</h3>
+     <p>
+      Founder-only access with database-level security policies.
+     </p>
+    </div>
+
+    <button class="btn secondary"
+     onclick="showNotice('Founder UID verification and Supabase RLS protect private data.')">
+     SECURITY INFO
+    </button>
+   </div>
+
+  </div>
+
+
+  <div class="notice" id="notice">
+   <strong>INTEGRATION NOTICE</strong><br>
+   The ChatLanka connector currently opens your profile.
+   It does not yet provide an authenticated API connection
+   or execute ChatLanka actions. The activity queue is
+   independently managed by HEXCORE.
+  </div>
+
+
+  <footer>
+   POWERED BY HEXWHISPER · HEXCORE
+  </footer>
+
+ </main>
+
+
+ <nav class="bottom-nav">
+  <a href="#" onclick="window.scrollTo(0,0);return false">
+   <span>⌂</span>Home
+  </a>
+
+  <a href="connector.html">
+   <span>🌐</span>Connector
+  </a>
+
+  <a href="activity.html">
+   <span>⚙️</span>Tasks
+  </a>
+
+  <a href="logs.html">
+   <span>📋</span>Logs
+  </a>
+ </nav>
+
 </section>
 
-<section class="panel">
- <h2>SYSTEM STATUS</h2>
- <div class="stat-grid">
-  <div class="stat">
-   <span>FOUNDER ACCESS</span>
-   <strong id="founderStatus">VERIFIED</strong>
-  </div>
-  <div class="stat">
-   <span>DATABASE</span>
-   <strong id="databaseStatus">ONLINE</strong>
-  </div>
-  <div class="stat">
-   <span>BOT ENGINE</span>
-   <strong id="engineStatus">OFF</strong>
-  </div>
-  <div class="stat">
-   <span>MODULES</span>
-   <strong id="moduleCount">0</strong>
-  </div>
- </div>
-</section>
-
-<section class="panel" id="settingsPanel">
- <h2>BOT CONFIGURATION</h2>
-
- <label>Bot Name</label>
- <input id="botName" placeholder="HEXCORE">
-
- <label>ChatLanka Username</label>
- <input id="chatUsername" placeholder="CyberCodeClown">
-
- <div class="toggle-row">
-  <div>
-   <h3>Engine Configuration</h3>
-   <p>Enable or disable the local engine setting.</p>
-  </div>
-  <input type="checkbox" id="engineToggle">
- </div>
-
- <h2 style="margin-top:20px">ACTIVITY MODULES</h2>
-
- <div class="toggle-row">
-  <div>
-   <h3>Message Reply</h3>
-   <p>Configure message-reply module.</p>
-  </div>
-  <input type="checkbox" id="messageModule">
- </div>
-
- <div class="toggle-row">
-  <div>
-   <h3>Guestbook Reply</h3>
-   <p>Configure guestbook module.</p>
-  </div>
-  <input type="checkbox" id="guestbookModule">
- </div>
-
- <div class="toggle-row">
-  <div>
-   <h3>Shout Module</h3>
-   <p>Configure shout module.</p>
-  </div>
-  <input type="checkbox" id="shoutModule">
- </div>
-
- <div class="toggle-row">
-  <div>
-   <h3>Reward Check</h3>
-   <p>Configure reward-check module.</p>
-  </div>
-  <input type="checkbox" id="rewardModule">
- </div>
-
- <div class="toggle-row">
-  <div>
-   <h3>Profile Interaction</h3>
-   <p>Configure profile-interaction module.</p>
-  </div>
-  <input type="checkbox" id="profileModule">
- </div>
-
- <button class="primary" id="saveBtn" style="margin-top:18px">
-  SAVE CONFIGURATION
- </button>
-</section>
-
-<section class="panel">
- <h2>HEXCORE INFORMATION</h2>
- <p>Project: HEXCORE</p>
- <p>Creator: HEXWHISPER</p>
- <p>Connection: Supabase</p>
- <p>Access: Founder only</p>
- <p>Automation: Requires a supported external integration.</p>
-</section>
-
-</main>
-
-<footer>
- HEXCORE • CODE × CONNECT × AUTOMATE
-<br>POWERED BY HEXWHISPER
-</footer>
-</div>
 
 <script>
-const SUPABASE_URL =
-"https://sxgxlxbrphhvpsssgglq.supabase.co";
 
-// Use your existing publishable key.
-// Never use a Supabase secret key in frontend code.
+// =====================================
+// HEXCORE SUPABASE CONFIGURATION
+// =====================================
+
+const SUPABASE_URL =
+ "https://sxgxlxbrphhvpsssgglq.supabase.co";
+
 const SUPABASE_KEY =
-"sb_publishable_LNpLynDxLEXzW9NQD7-RUw_QVFxASwT";
+ "PASTE_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 const FOUNDER_UID =
-"b0b907b4-2c55-4853-8e03-40289310dd22";
+ "b0b907b4-2c55-4853-8e03-40289310dd22";
 
-const client = supabase.createClient(
+const client = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-const $ = id => document.getElementById(id);
 
-let currentUser = null;
-let settingsId = null;
+// =====================================
+// ELEMENTS
+// =====================================
 
-function showMessage(text){
- $("message").textContent = text;
+const loginScreen =
+ document.getElementById("loginScreen");
+
+const dashboard =
+ document.getElementById("dashboard");
+
+const loginForm =
+ document.getElementById("loginForm");
+
+const loginMessage =
+ document.getElementById("loginMessage");
+
+const loginButton =
+ document.getElementById("loginButton");
+
+
+// =====================================
+// SCREEN CONTROL
+// =====================================
+
+function showLogin(){
+ dashboard.classList.add("hidden");
+ loginScreen.classList.remove("hidden");
 }
 
-function scrollToSection(id){
- $(id).scrollIntoView({behavior:"smooth"});
+function showDashboard(){
+ loginScreen.classList.add("hidden");
+ dashboard.classList.remove("hidden");
 }
 
-function showLogin(message=""){
- $("loginScreen").classList.remove("hidden");
- $("appScreen").classList.add("hidden");
- $("loginMessage").textContent = message;
+function showNotice(message){
+ document.getElementById("notice").innerHTML =
+  "<strong>HEXCORE NOTICE</strong><br>" + message;
 }
 
-function showApp(){
- $("loginScreen").classList.add("hidden");
- $("appScreen").classList.remove("hidden");
+function navigate(page){
+ window.location.href = page;
 }
 
-async function login(event){
- event.preventDefault();
 
- $("loginBtn").disabled = true;
- $("loginMessage").textContent = "VERIFYING FOUNDER...";
+// =====================================
+// FOUNDER VERIFICATION
+// =====================================
 
- const email = $("email").value.trim();
- const password = $("password").value;
-
- const {data,error} = await client.auth.signInWithPassword({
-  email,
-  password
- });
-
- $("loginBtn").disabled = false;
-
- if(error){
-  $("loginMessage").textContent = error.message;
-  return;
- }
-
- if(data.user.id !== FOUNDER_UID){
-  await client.auth.signOut();
-  $("loginMessage").textContent = "FOUNDER ACCESS DENIED";
-  return;
- }
-
- currentUser = data.user;
- await loadApplication();
-}
-
-async function loadApplication(){
-
- if(!currentUser) return;
-
- showApp();
- showMessage("CONNECTING TO HEXCORE DATABASE...");
-
- const {data,error} = await client
-  .from("hexcore_settings")
-  .select("*")
-  .eq("owner_id",currentUser.id)
-  .maybeSingle();
-
- if(error){
-  showMessage("SETTINGS ERROR: " + error.message);
-  return;
- }
-
- if(!data){
-  const {data:newRow,error:createError} = await client
-   .from("hexcore_settings")
-   .insert({
-    owner_id:currentUser.id,
-    bot_name:"HEXCORE",
-    chatlanka_username:"CyberCodeClown",
-    engine_enabled:false,
-    modules:{}
-   })
-   .select()
-   .single();
-
-  if(createError){
-   showMessage("SETTINGS SETUP ERROR: " + createError.message);
-   return;
-  }
-
-  settingsId = newRow.id;
-  displaySettings(newRow);
- }else{
-  settingsId = data.id;
-  displaySettings(data);
- }
-
- showMessage("HEXCORE DATABASE CONNECTED");
-}
-
-function displaySettings(data){
-
- const modules = data.modules || {};
-
- $("botName").value = data.bot_name || "HEXCORE";
- $("chatUsername").value =
-  data.chatlanka_username || "CyberCodeClown";
-
- $("engineToggle").checked = !!data.engine_enabled;
-
- $("messageModule").checked = !!modules.message_reply;
- $("guestbookModule").checked = !!modules.guestbook_reply;
- $("shoutModule").checked = !!modules.shout;
- $("rewardModule").checked = !!modules.reward_check;
- $("profileModule").checked = !!modules.profile_interaction;
-
- updateDashboard();
-}
-
-function updateDashboard(){
-
- $("engineStatus").textContent =
-  $("engineToggle").checked ? "ON" : "OFF";
-
- const count = [
-  "messageModule",
-  "guestbookModule",
-  "shoutModule",
-  "rewardModule",
-  "profileModule"
- ].filter(id => $(id).checked).length;
-
- $("moduleCount").textContent = count;
-}
-
-async function saveSettings(){
-
- if(!currentUser || !settingsId) return;
-
- $("saveBtn").disabled = true;
- showMessage("SAVING CONFIGURATION...");
-
- const modules = {
-  message_reply:$("messageModule").checked,
-  guestbook_reply:$("guestbookModule").checked,
-  shout:$("shoutModule").checked,
-  reward_check:$("rewardModule").checked,
-  profile_interaction:$("profileModule").checked
- };
-
- const {error} = await client
-  .from("hexcore_settings")
-  .update({
-   bot_name:$("botName").value.trim() || "HEXCORE",
-   chatlanka_username:$("chatUsername").value.trim(),
-   engine_enabled:$("engineToggle").checked,
-   modules:modules
-  })
-  .eq("id",settingsId)
-  .eq("owner_id",currentUser.id);
-
- $("saveBtn").disabled = false;
-
- if(error){
-  showMessage("SAVE ERROR: " + error.message);
-  return;
- }
-
- updateDashboard();
- showMessage("CONFIGURATION SAVED SUCCESSFULLY");
-}
-
-async function logout(){
- await client.auth.signOut();
- currentUser = null;
- settingsId = null;
- showLogin();
-}
-
-$("loginForm").addEventListener("submit",login);
-$("saveBtn").addEventListener("click",saveSettings);
-$("logoutBtn").addEventListener("click",logout);
-
-[
- "engineToggle",
- "messageModule",
- "guestbookModule",
- "shoutModule",
- "rewardModule",
- "profileModule"
-].forEach(id=>{
- $(id).addEventListener("change",updateDashboard);
-});
-
-async function initialize(){
+async function verifyFounder(){
 
  const {data,error} = await client.auth.getSession();
 
- if(error){
-  showLogin(error.message);
-  return;
- }
-
- if(!data.session){
+ if(error || !data.session){
   showLogin();
   return;
  }
 
- currentUser = data.session.user;
+ const user = data.session.user;
 
- if(currentUser.id !== FOUNDER_UID){
+ if(user.id !== FOUNDER_UID){
   await client.auth.signOut();
-  currentUser = null;
-  showLogin("FOUNDER ACCESS DENIED");
+  showLogin();
+
+  loginMessage.textContent =
+   "ACCESS DENIED: UNAUTHORIZED ACCOUNT.";
+
   return;
  }
 
- await loadApplication();
+ showDashboard();
 }
 
-client.auth.onAuthStateChange((event,session)=>{
- if(event === "SIGNED_OUT"){
-  currentUser = null;
-  settingsId = null;
-  showLogin();
+
+// =====================================
+// FOUNDER LOGIN
+// =====================================
+
+loginForm.addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ const email =
+  document.getElementById("email").value.trim();
+
+ const password =
+  document.getElementById("password").value;
+
+ loginButton.disabled = true;
+ loginButton.textContent = "VERIFYING...";
+ loginMessage.textContent = "";
+
+ try{
+
+  const {data,error} = await client.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
+  if(data.user.id !== FOUNDER_UID){
+
+   await client.auth.signOut();
+
+   throw new Error("This account is not authorized.");
+  }
+
+  showDashboard();
+
+ }catch(error){
+
+  loginMessage.textContent =
+   error.message || "LOGIN FAILED.";
+
+ }finally{
+
+  loginButton.disabled = false;
+  loginButton.textContent = "ACCESS HEXCORE";
+
  }
+
 });
 
-initialize();
+
+// =====================================
+// LOGOUT
+// =====================================
+
+document.getElementById("logoutButton")
+.addEventListener("click",async function(){
+
+ await client.auth.signOut();
+ showLogin();
+
+ document.getElementById("password").value = "";
+
+});
+
+
+// =====================================
+// AUTH SESSION LISTENER
+// =====================================
+
+client.auth.onAuthStateChange((event,session)=>{
+
+ if(event === "SIGNED_OUT"){
+  showLogin();
+ }
+
+ if(event === "SIGNED_IN" && session){
+
+  if(session.user.id !== FOUNDER_UID){
+
+   client.auth.signOut();
+
+   showLogin();
+
+  }else{
+
+   showDashboard();
+
+  }
+
+ }
+
+});
+
+
+// =====================================
+// START HEXCORE
+// =====================================
+
+verifyFounder();
+
 </script>
 
 </body>
